@@ -239,6 +239,219 @@
     .shape,.shape>*{animation:none!important}
     .button, .chip { transition: none !important; }
   }
+  
+  /* ===== Background dinamis (fade on scroll) ===== */
+#bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+body:not(.loading) #bg-scene {
+  opacity: 1;
+}
+
+#bg-image {
+  position: absolute;
+  inset: -4% 0;
+  /* GANTI URL ini dengan gambarmu */
+  background-image: var(--bg-image-url, url('contents/images/background-index.jpg'));
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+
+  /* opacity = basis tema × hasil fade scroll */
+  opacity: calc(var(--bg-base-opacity, 0.12) * var(--bg-scroll-fade, 1));
+  transform: translate3d(0, calc(var(--bg-scroll-y, 0) * 1px), 0) scale(1.05);
+  filter: saturate(0.92);
+  will-change: opacity, transform;
+  transition: opacity .2s linear;
+}
+
+body.dark #bg-image {
+  --bg-base-opacity: 0.30;
+  filter: brightness(0.72) saturate(0.85);
+}
+
+/* Scrim agar teks tetap kebaca & menyatu ke --surface */
+#bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--surface) 12%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 42%, transparent) 48%,
+    var(--surface) 94%
+  );
+}
+
+body.dark #bg-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.10) 0%,
+    color-mix(in srgb, var(--surface) 50%, transparent) 48%,
+    var(--surface) 94%
+  );
+}
+
+/* Pastikan konten di atas background */
+main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Smooth scroll & offset buat topbar ===== */
+html { scroll-behavior: smooth; }
+main section[id], main header[id] { scroll-margin-top: 4.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ===== Top App Bar ===== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: transform .3s ease, background-color .3s ease, border-color .3s ease, opacity .4s ease;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+body:not(.loading) .topbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+.topbar.scrolled {
+  background: color-mix(in srgb, var(--surface-container) 82%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: color-mix(in srgb, var(--outline-variant) 60%, transparent);
+}
+.topbar.nav-hidden {
+  transform: translateY(-110%);
+}
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 3.5rem;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.topbar-btn {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  color: var(--on-surface);
+}
+.topbar-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  font-size: .98rem;
+  color: var(--on-surface);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-cta {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 .9rem !important;
+  min-height: 2.25rem !important;
+}
+
+/* Topbar langsung hilang saat menu dibuka */
+body.menu-open .topbar {
+  opacity: 0 !important;
+  transform: translateY(-110%) !important;
+  pointer-events: none !important;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Drawer full height, di atas topbar, aman dari notch */
+#menu-drawer.menu-drawer {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  z-index: 950 !important;
+  width: min(19rem, 86vw) !important;
+  max-width: min(19rem, 86vw) !important;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+  border-radius: 0 1.5rem 1.5rem 0 !important;
+  overflow-y: auto !important;
+  background: var(--surface-container-high) !important;
+  color: var(--on-surface) !important;
+}
+
+.drawer-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: .75rem !important;
+  width: 100% !important;
+  margin-bottom: .75rem !important;
+}
+.drawer-head > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#menu-close {
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+}
+
+/* FIX item menu: full width, rata kiri, ikon & teks rapat */
+#menu-drawer nav.menu-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;      /* kunci biar nggak rata tengah */
+  justify-content: flex-start !important;
+  gap: .25rem !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#menu-drawer .menu-link {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: .85rem !important;
+  width: 100% !important;
+  padding: .7rem .9rem !important;
+  border-radius: 1.5rem !important;
+  text-align: left !important;
+  color: var(--on-surface) !important;
+  text-decoration: none !important;
+}
+
+#menu-drawer .menu-link i {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+#menu-drawer .menu-link span {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
 </style>
 </head>
 <body class="loading">
@@ -253,6 +466,12 @@
   })();
 </script>
 
+<!-- BACKGROUND DINAMIS -->
+<div id="bg-scene" aria-hidden="true">
+  <div id="bg-image"></div>
+  <div id="bg-scrim"></div>
+</div>
+
 <!-- LOADING SCREEN -->
 <div id="loader" role="status" aria-live="polite">
   <div class="shape loading-indicator extra fast-rotate"></div>
@@ -260,12 +479,58 @@
 </div>
 <noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
 
-<main class="responsive">
+<!-- TOP APP BAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn" aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="#top" class="topbar-brand">@YogabyAllwaysever</a>
+    <a href="repositories/index.html" class="button small fill topbar-cta">
+      <span>Proyek</span>
+    </a>
+  </div>
+</header>
+
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<main class="responsive" id="top">
 
   <!-- HEADER / HERO -->
-  <header class="padding" style="margin-top: 25em">
+  <header class="padding" style="margin-top: clamp(8rem, 26vh, 25em)">
     <!-- Expressive shapes: dekorasi hero -->
-    <div class="shape sided-cookie9 extra fast-rotate"><Img class="shape sided-cookie9 large" src="images/profile-photo.jpeg"></div>
+    <div class="shape sided-cookie9 extra fast-rotate"><Img class="shape sided-cookie9 large" src="contents/images/profile-photo.jpeg"></div>
     <h1>Yoga Pradana Ismail</h1><span>@YogabyAllwaysever</span>
     <h5><em>"Manusia biasa, makan nasi"</em></h5>
     <div class="row">
@@ -278,7 +543,7 @@
   <div class="divider"></div>
 
   <!-- KENALAN -->
-  <section class="padding">
+  <section id="kenalan" class="padding">
     <h2>Kenalan</h2>
     <p>
       Yo, aku Yoga. Seorang Penulis, Web Dev (Walaupun Vibecoding, hiks), dan pelajar biasa.
@@ -309,7 +574,7 @@
   <div class="divider"></div>
 
   <!-- TENTANG ALLWAYSEVER -->
-  <section class="padding">
+  <section id="allwaysever" class="padding">
     <h2>Tentang Allwaysever.</h2>
     <div class="row">
       <div class="shape very-sunny large secondary"><i class="large">rocket_launch</i></div>
@@ -327,7 +592,7 @@
   <div class="divider"></div>
 
   <!-- PROYEK -->
-  <section class="padding">
+  <section id="proyek" class="padding">
     <h2>Proyek dan Karya Pilihan</h2>
     <h4>Karya hasil "coding" aku.</h4>
 
@@ -382,7 +647,7 @@
       <!-- Allwaysever Books -->
       <article class="card s12 m6 l4">
         <div class="shape clamshell large secondary">
-          <i class="large" data-icon>local_library<img src="https://gitlab.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Allwaysever%20Books%20logo.webp" alt="Ikon Allwaysever Books"></i>
+          <i class="large" data-icon>local_library<img src="https://gitlab.com/allwaysever/AllwayseverBooksAssets/raw/main/contents/images/Allwaysever%20Books%20logo.webp" alt="Ikon Allwaysever Books"></i>
         </div>
         <h5>Allwaysever Books</h5>
         <p>Yoho, aku juga bikin e-publisher sendiri!</p>
@@ -406,7 +671,7 @@
   <div class="divider"></div>
 
   <!-- SUDUT PENULISANKU -->
-  <section class="padding">
+  <section id="tulisan" class="padding">
     <h2>Sudut penulisanku.</h2>
     <p>Selain ngoding (vibecoding). Aku juga seorang penulis novel indie juga loh!</p>
     <ul class="list">
@@ -434,7 +699,7 @@
   <div class="divider"></div>
 
   <!-- LAGU FAVORIT -->
-  <section class="padding">
+  <section id="musik" class="padding">
     <h2>Lagu Favorit</h2>
 
     <div class="grid">
@@ -466,7 +731,7 @@
         <!-- GANTI src dengan embed link Spotify track/album kamu -->
         <iframe
           style="border-radius:25px;"
-          src="https://open.spotify.com/embed/track/3szBjRBhnc5Y645SQuvz22"
+          src="https://open.spotify.com/embed/track/09i8lafV49zAbBMyps7qG4"
           width="100%" height="152" frameBorder="0"
           allowfullscreen=""
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -479,7 +744,7 @@
   <div class="divider"></div>
 
   <!-- LAGI NGOPREK -->
-  <section class="padding">
+  <section id="ngoprek" class="padding">
     <h2>Lagi Ngoprek Apa Sekarang?</h2>
     <div class="row">
       <!-- Loading indicator ekspresif (M3 Expressive) -->
@@ -495,7 +760,7 @@
   <div class="divider"></div>
 
   <!-- NGOBROL YUK -->
-  <section class="padding">
+  <section id="kontak" class="padding">
     <h2>Ngobrol Yuk!</h2>
     <p>
       Mau diskusi soal <em>frontend</em>, tukar pikiran soal tulisan, atau sekadar bahas anime? Mampir aja ke sini:
@@ -521,10 +786,9 @@
 
 <footer class="padding center-align">
   <div class="row center-align">
-    <div class="shape heart tiny rotate tertiary"><i class="small">favorite</i></div>
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
   </div>
-  <p>Copyright © 2026-Sekarang <strong>YogabyAllwaysever</strong><br>Dibuat dengan 💪 dan 💜</p>
-  <p>yogapradanaismail21@gmail.com</p>
+  <p>Copyright © 2026-Sekarang <strong>YogabyAllwaysever</strong><br>Dilisensikan di bawah CC BY-SA<br>Dibuat dengan 💪 dan 💜</p>
 </footer>
 
 <script>
@@ -583,6 +847,135 @@
   if (document.readyState === 'complete') finish();
   else window.addEventListener('load', finish);
   setTimeout(finish, 5000);     // jaring pengaman kalau ada aset yang lambat
+})();
+
+(function () {
+  var root = document.documentElement;
+  var scene = document.getElementById('bg-scene');
+  if (!scene) return;
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight;
+    var y = window.scrollY || window.pageYOffset || 0;
+
+    // Mulai pudar sedikit setelah scroll, hilang total sebelum layar pertama habis
+    var fadeStart = vh * 0.08;
+    var fadeEnd   = vh * 0.92;
+
+    var p = (y - fadeStart) / (fadeEnd - fadeStart);
+    p = Math.max(0, Math.min(1, p));
+
+    var fade = 1 - p;
+    // smoothstep biar perpindahan opacity lebih halus
+    fade = fade * fade * (3 - 2 * fade);
+
+    root.style.setProperty('--bg-scroll-fade', fade.toFixed(3));
+
+    if (!reduced) {
+      root.style.setProperty('--bg-scroll-y', (y * 0.10).toFixed(1));
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
+
+(function () {
+  var topbar = document.getElementById('topbar');
+  var menuBtn = document.getElementById('menu-btn');
+  var menuClose = document.getElementById('menu-close');
+  var drawer = document.getElementById('menu-drawer');
+  if (!topbar || !drawer) return;
+
+  function isDrawerOpen() {
+    return drawer.open || drawer.classList.contains('active');
+  }
+
+  function syncMenuState() {
+    var open = isDrawerOpen();
+    document.body.classList.toggle('menu-open', open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) topbar.classList.add('nav-hidden');
+  }
+
+  function openDrawer() {
+    // Langsung sembunyikan topbar sebelum drawer muncul
+    document.body.classList.add('menu-open');
+    if (typeof ui === 'function') ui('#menu-drawer');
+    else drawer.classList.add('active');
+    syncMenuState();
+  }
+
+  function closeDrawer() {
+    if (typeof ui === 'function') ui('#menu-drawer');
+    else drawer.classList.remove('active');
+    document.body.classList.remove('menu-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    syncMenuState();
+  }
+
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      if (isDrawerOpen()) closeDrawer();
+      else openDrawer();
+    });
+  }
+
+  if (menuClose) menuClose.addEventListener('click', closeDrawer);
+
+  // Tutup saat klik link menu
+  drawer.querySelectorAll('.menu-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      closeDrawer();
+    });
+  });
+
+  // Kalau drawer ditutup lewat backdrop / Esc oleh BeerCSS,
+  // MutationObserver bakal ngembaliin topbar otomatis.
+  new MutationObserver(syncMenuState).observe(drawer, {
+    attributes: true,
+    attributeFilter: ['class', 'open']
+  });
+
+  // Scroll behaviour topbar (solid saat scroll + auto-hide)
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+
+  function updateBar() {
+    ticking = false;
+    var y = window.scrollY || 0;
+
+    topbar.classList.toggle('scrolled', y > 24);
+
+    // Jangan auto-hide kalau menu lagi buka
+    if (document.body.classList.contains('menu-open')) return;
+
+    if (y > lastY && y > 160) topbar.classList.add('nav-hidden');
+    else topbar.classList.remove('nav-hidden');
+
+    lastY = y;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateBar);
+    }
+  }, { passive: true });
+
+  updateBar();
 })();
 </script>
 

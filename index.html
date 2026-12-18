@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#DB84FF">
+  <title>YogabyAllwaysever — Penulis & Web Dev</title>
+  <meta name="description" content="Yoga, penulis & web dev. Manusia biasa, makan nasi.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tandai JS aktif lebih awal (animasi hanya jalan kalau JS hidup) -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+
+  <!-- 你的 favicon / og 标签可以加在这里 -->
+
+<style>
+  /* ===== Palet Material 3 dari warna aksen #DB84FF ===== */
+  :root,body.light{--primary:#8a37ae;--on-primary:#ffffff;--primary-container:#f8d8ff;--on-primary-container:#320047;--secondary:#69596d;--on-secondary:#ffffff;--secondary-container:#f1dcf4;--on-secondary-container:#231728;--tertiary:#815250;--on-tertiary:#ffffff;--tertiary-container:#ffdad8;--on-tertiary-container:#331111;--error:#ba1a1a;--on-error:#ffffff;--error-container:#ffdad6;--on-error-container:#410002;--background:#fffbff;--on-background:#1e1b1e;--surface:#fffbff;--on-surface:#1e1b1e;--surface-variant:#ebdfe9;--on-surface-variant:#4c444d;--outline:#7d747d;--outline-variant:#cec3cd;--inverse-surface:#332f33;--inverse-on-surface:#f6eff3;--inverse-primary:#ebb2ff;--shadow:#000;--scrim:#000;--surface-dim:#dfd8dc;--surface-bright:#fff7fb;--surface-container-lowest:#ffffff;--surface-container-low:#f9f1f6;--surface-container:#f4ecf0;--surface-container-high:#eee6ea;--surface-container-highest:#e8e0e5}
+  body.dark{--primary:#ebb2ff;--on-primary:#520071;--primary-container:#701894;--on-primary-container:#f8d8ff;--secondary:#d4c0d7;--on-secondary:#392c3d;--secondary-container:#504255;--on-secondary-container:#f1dcf4;--tertiary:#f5b7b5;--on-tertiary:#4c2524;--tertiary-container:#663b39;--on-tertiary-container:#ffdad8;--error:#ffb4ab;--on-error:#690005;--error-container:#93000a;--on-error-container:#ffb4ab;--background:#1e1b1e;--on-background:#e8e0e5;--surface:#1e1b1e;--on-surface:#e8e0e5;--surface-variant:#4c444d;--on-surface-variant:#cec3cd;--outline:#978e97;--outline-variant:#4c444d;--inverse-surface:#e8e0e5;--inverse-on-surface:#332f33;--inverse-primary:#8a37ae;--shadow:#000;--scrim:#000;--surface-dim:#151216;--surface-bright:#3c383c;--surface-container-lowest:#100d10;--surface-container-low:#1e1b1e;--surface-container:#221f22;--surface-container-high:#2c292c;--surface-container-highest:#373437}
+
+  /* ===== Reset aman lebar mobile ===== */
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  @supports (overflow: clip) {
+    html, body { overflow-x: clip; }
+  }
+  *, *::before, *::after {
+    box-sizing: border-box !important;
+  }
+  body {
+    overflow-wrap: anywhere;
+  }
+  img, svg, video, canvas, iframe, progress {
+    max-width: 100%;
+  }
+  main.responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* ===== Netralkan negative margin / margin bawaan BeerCSS di grid, row, card, button ===== */
+  .grid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    gap: 1rem !important;
+  }
+  .grid > * {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    gap: 0.75rem !important;
+    flex-wrap: wrap !important;
+  }
+  .row > * {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    min-width: 0 !important;
+  }
+  .max {
+    min-width: 0 !important;
+    flex: 1 1 0% !important;
+  }
+  article.card, .card {
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  article.card iframe {
+    display: block;
+    width: 100% !important;
+    border: 0;
+  }
+  nav {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ===== List "Sudut penulisanku": paksa wrap, jangan nowrap/kepotong ===== */
+  ul.list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+  }
+  ul.list > li {
+    display: flex !important;
+    align-items: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+  ul.list > li > .max {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  ul.list > li .shape {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+
+  /* ===== Judul utama: kata panjang tanpa spasi jangan sampai overwidth ===== */
+  h1 {
+    font-size: clamp(1.6rem, 6.8vw, 3.5625rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 5.4vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  h3, h4, h5, h6 {
+    overflow-wrap: anywhere;
+  }
+
+  /* ===== Tombol: radius gede + hover jelas ===== */
+  a.button, button.button, .button {
+    margin: 0 !important;
+    max-width: 100% !important;
+    border-radius: 2rem !important;
+    transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease, border-color .25s ease !important;
+    position: relative;
+  }
+  
+  .chip {
+    border-radius: 2rem !important;
+    transition: background-color .2s ease, transform .2s ease;
+  }
+  
+  .button.responsive {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem !important;
+    white-space: normal !important;
+    line-height: 1.25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .button.responsive > span {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  /* ===== Loading screen ===== */
+  body.loading{overflow:hidden}
+  #loader{
+    position:fixed;inset:0;z-index:1000;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+    background-color:var(--surface);color:var(--on-surface);
+    opacity:1;visibility:visible;
+    transition:opacity .6s ease,visibility .6s ease;
+  }
+  #loader.hide{opacity:0;visibility:hidden}
+  #loader .shape{animation-duration:3s}
+
+  /* ===== Animasi masuk: fade in & fade up ===== */
+  .js .reveal{
+    opacity:0;transform:translateY(1.75rem);
+    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
+    transition-delay:var(--d,0s);
+  }
+  .js .reveal.fade{transform:none}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ===== Ikon proyek: <i><img> ===== */
+  i[data-icon] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+  }
+  i[data-icon] > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  i[data-icon].has-img {
+    color: transparent;
+  }
+
+  /* ===== Footer ikon di tengah ===== */
+  footer .row { justify-content: center; }
+
+  @media (prefers-reduced-motion:reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    #loader{transition:none}
+    .shape,.shape>*{animation:none!important}
+    .button, .chip { transition: none !important; }
+  }
+</style>
+</head>
+<body class="loading">
+
+<script>
+  // Mode gelap/terang mengikuti perangkat
+  (function(){
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply(){ document.body.classList.toggle('dark', mq.matches); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  })();
+</script>
+
+<!-- LOADING SCREEN -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="shape loading-indicator extra fast-rotate"></div>
+  <small>Memuat…</small>
+</div>
+<noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
+
+<main class="responsive">
+
+  <!-- HEADER / HERO -->
+  <header class="padding" style="margin-top: 25em">
+    <!-- Expressive shapes: dekorasi hero -->
+    <div class="shape sided-cookie9 extra fast-rotate"><Img class="shape sided-cookie9 large" src="images/profile-photo.jpeg"></div>
+    <h1>Yoga Pradana Ismail</h1><span>@YogabyAllwaysever</span>
+    <h5><em>"Manusia biasa, makan nasi"</em></h5>
+    <div class="row">
+      <div class="shape sided-cookie12 large rotate tertiary"><i class="extra">edit_note</i></div>
+      <div class="shape burst medium slow-rotate primary-container"><i class="large">code</i></div>
+      <div class="shape flower small secondary"><i>favorite</i></div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- KENALAN -->
+  <section class="padding">
+    <h2>Kenalan</h2>
+    <p>
+      Yo, aku Yoga. Seorang Penulis, Web Dev (Walaupun Vibecoding, hiks), dan pelajar biasa.
+      Di dunia nyata, seorang Introvert. Suka tiba-tiba kepikiran hal yang revolusioner.
+      Suka budaya pop Jepang, Nonton Anime, denger lagu Jepang. Sukanya natap layar hp terus seharian.
+      <strong>Tapi, aku berhasil membuat karya</strong> dari hasil melihat layar itu.
+    </p>
+
+    <!-- Chip minat -->
+    <nav class="wrap">
+      <button class="chip fill"><i>edit</i><span>Penulis</span></button>
+      <button class="chip fill"><i>code</i><span>Web Dev</span></button>
+      <button class="chip fill"><i>animation</i><span>Anime</span></button>
+      <button class="chip fill"><i>music_note</i><span>Lagu Jepang</span></button>
+    </nav>
+
+    <article class="card">
+      <div class="row">
+        <div class="shape soft-burst large tertiary"><h4 class="no-line">15</h4></div>
+        <div class="max">
+          <h4>Usiaku 15</h4>
+          <p><em>Hmm, cukup muda banget kan?</em></p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TENTANG ALLWAYSEVER -->
+  <section class="padding">
+    <h2>Tentang Allwaysever.</h2>
+    <div class="row">
+      <div class="shape very-sunny large secondary"><i class="large">rocket_launch</i></div>
+      <p class="max">
+        Yo. Kalian gak salah denger. Aku adalah <strong>CEO &amp; Founder of Allwaysever</strong>.
+        Hanya sebuah studio random tempat aku bereksperimen dengan karya-karya disana.
+        Oh iya, cek GitHub nya!
+      </p>
+    </div>
+    <nav>
+      <a class="button" href="https://github.com/Allwaysever" target="_blank" rel="noopener"><i>code</i><span>GitHub Allwaysever</span></a>
+    </nav>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROYEK -->
+  <section class="padding">
+    <h2>Proyek dan Karya Pilihan</h2>
+    <h4>Karya hasil "coding" aku.</h4>
+
+    <div class="grid">
+
+      <!-- epubCreator.js -->
+      <article class="card s12 m6 l4">
+        <div class="shape puffy large primary">
+          <i class="large" data-icon>menu_book<img src="https://raw.githubusercontent.com/YogabyAllwaysever/epubCreator.js/refs/heads/main/assets/icons/icon-badge.png" alt="Ikon epubCreator.js"></i>
+        </div>
+        <h5>epubCreator.js</h5>
+        <p>
+          Sebuah <strong>Node.js CLI App</strong> yang aku pake juga buat bikin <em>EPUB</em> novel-ku juga.
+          Kalian boleh pake juga kok
+        </p>
+        <ul>
+          <li>Stacks: Node.js, JavaScript</li>
+          <li>Status: Masih Dikembangkan</li>
+          <li>Dari tahun: 2026</li>
+          <li>Peran: Owner</li>
+        </ul>
+        <progress class="wavy"></progress>
+        <nav class="wrap">
+          <a class="button small" href="https://github.com/YogabyAllwaysever/epubCreator.js" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
+          <a class="button small border" href="https://github.com/YogabyAllwaysever/epubCreator.js/blob/main/LICENSE" target="_blank" rel="noopener"><i>balance</i><span>Lisensi MIT</span></a>
+        </nav>
+      </article>
+
+      <!-- MirAI -->
+      <article class="card s12 m6 l4">
+        <div class="shape ghost-ish large tertiary">
+          <i class="large" data-icon>smart_toy<img src="https://raw.githubusercontent.com/Allwaysever/MirAI/refs/heads/main/Assets/Favicon.png" alt="Ikon MirAI"></i>
+        </div>
+        <h5>MirAI</h5>
+        <p>
+          Proyek lama dan proyek website pertama aku. Inilah awal perjalanan programming aku.
+          Cuman sebuah web app chatbot yang berinteraksi dengan Gemini API menggunakan Vanilla Stack.
+        </p>
+        <ul>
+          <li>Stacks: HTML, JavaScript, CSS, SuperRoundedUI</li>
+          <li>Status: Archived</li>
+          <li>Tahun: 2025-2026</li>
+          <li>Peran: Owner</li>
+        </ul>
+        <nav class="wrap">
+          <a class="button small" href="https://github.com/Allwaysever/MirAI" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
+          <a class="button small fill" href="https://allwaysevermirai.netlify.app/" target="_blank" rel="noopener"><i>language</i><span>Lihat web nya</span></a>
+          <a class="button small border" href="https://github.com/Allwaysever/MirAI/blob/main/LICENSE" target="_blank" rel="noopener"><i>balance</i><span>Apache 2.0</span></a>
+        </nav>
+      </article>
+
+      <!-- Allwaysever Books -->
+      <article class="card s12 m6 l4">
+        <div class="shape clamshell large secondary">
+          <i class="large" data-icon>local_library<img src="https://gitlab.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Allwaysever%20Books%20logo.webp" alt="Ikon Allwaysever Books"></i>
+        </div>
+        <h5>Allwaysever Books</h5>
+        <p>Yoho, aku juga bikin e-publisher sendiri!</p>
+        <ul>
+          <li>Stacks: HTML, JavaScript, CSS, Firebase, Google Apps Script, SuperRoundedUI</li>
+          <li>Status: Masih Dikembangkan</li>
+          <li>Dari tahun: 2025</li>
+          <li>Peran: Owner</li>
+          <li>Visibilitas Repositori: Privat</li>
+        </ul>
+        <progress class="wavy"></progress>
+        <nav class="wrap">
+          <a class="button small" href="https://allwayseverbooks.netlify.app/" target="_blank" rel="noopener"><i>language</i><span>Buka situs</span></a>
+          <span class="chip small"><i>balance</i><span>Apache 2.0</span></span>
+        </nav>
+      </article>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SUDUT PENULISANKU -->
+  <section class="padding">
+    <h2>Sudut penulisanku.</h2>
+    <p>Selain ngoding (vibecoding). Aku juga seorang penulis novel indie juga loh!</p>
+    <ul class="list">
+      <li>
+        <div class="shape heart medium tertiary">
+          <i data-icon>favorite<img src="assets/icons/cinta-pindah-kelas.png" alt="Sampul Cinta Pindah Kelas"></i>
+        </div>
+        <div class="max">
+          <h6 class="small">Cinta Pindah Kelas</h6>
+          <div><em>Serial novel pertamaku, dasarnya dari ceritaku di masa SMP dengan sentuhan fiksi</em></div>
+        </div>
+      </li>
+      <li>
+        <div class="shape leaf-clover4 medium primary">
+          <i data-icon>auto_stories<img src="assets/icons/rinai.png" alt="Sampul Rinai"></i>
+        </div>
+        <div class="max">
+          <h6 class="small">Rinai: Jejak yang Tertinggal di Artef</h6>
+          <div><em>Masih proyek. Menceritakan petualangan gadis 16 tahun. Doain cepet selesai!</em></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LAGU FAVORIT -->
+  <section class="padding">
+    <h2>Lagu Favorit</h2>
+
+    <div class="grid">
+      <article class="card s12 m6">
+        <!-- GANTI src dengan embed link Spotify track/album kamu -->
+        <iframe
+          style="border-radius:25px;"
+          src="https://open.spotify.com/embed/track/0xaRGIGTbfwqknPVyfdikD"
+          width="100%" height="152" frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </article>
+
+      <article class="card s12 m6">
+        <!-- GANTI src dengan embed link Spotify track/album kamu -->
+        <iframe
+          style="border-radius:25px;"
+          src="https://open.spotify.com/embed/track/2i6FB4SdTeNwxCt8XuZ2UH"
+          width="100%" height="152" frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </article>
+      
+      <article class="card s12 m6">
+        <!-- GANTI src dengan embed link Spotify track/album kamu -->
+        <iframe
+          style="border-radius:25px;"
+          src="https://open.spotify.com/embed/track/3szBjRBhnc5Y645SQuvz22"
+          width="100%" height="152" frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LAGI NGOPREK -->
+  <section class="padding">
+    <h2>Lagi Ngoprek Apa Sekarang?</h2>
+    <div class="row">
+      <!-- Loading indicator ekspresif (M3 Expressive) -->
+      <div class="shape loading-indicator large fast-rotate primary"></div>
+      <p class="max">
+        Saat ini lagi fokus eksplorasi bikin <strong>Node.js CLI App</strong>,
+        sekalian memperdalam <strong>HTML, CSS, JS, Google Apps Script,</strong> dan <strong>Firebase</strong>.
+      </p>
+    </div>
+    <progress class="wavy"></progress>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- NGOBROL YUK -->
+  <section class="padding">
+    <h2>Ngobrol Yuk!</h2>
+    <p>
+      Mau diskusi soal <em>frontend</em>, tukar pikiran soal tulisan, atau sekadar bahas anime? Mampir aja ke sini:
+    </p>
+
+    <div class="grid">
+      <div class="s12 m6">
+        <a class="button responsive large" href="https://instagram.com/yogabyallwaysever" target="_blank" rel="noopener"><i>photo_camera</i><span>Instagram · @yogabyallwaysever</span></a>
+      </div>
+      <div class="s12 m6">
+        <a class="button responsive large" href="https://youtube.com/@YogabyAllwaysever_25" target="_blank" rel="noopener"><i>smart_display</i><span>YouTube · @YogabyAllwaysever_25</span></a>
+      </div>
+      <div class="s12 m6">
+        <a class="button responsive large" href="https://facebook.com/yogabyallwaysever" target="_blank" rel="noopener"><i>thumb_up</i><span>Facebook · @YogabyAllwaysever</span></a>
+      </div>
+      <div class="s12 m6">
+        <a class="button responsive large fill" href="mailto:yogapradanaismail21@gmail.com"><i>mail</i><span>Kirim Email</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape heart tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026-Sekarang <strong>YogabyAllwaysever</strong><br>Dibuat dengan 💪 dan 💜</p>
+  <p>yogapradanaismail21@gmail.com</p>
+</footer>
+
+<script>
+(function () {
+  var loader = document.getElementById('loader');
+  var MIN_SHOW = 1000;          // loading screen tampil minimal 1 detik
+  var started = performance.now();
+  var finished = false;
+
+  // Ikon proyek <i><img>: kalau gambar ada, sembunyikan teks ikon cadangan; kalau gagal, hapus <img>.
+  document.querySelectorAll('i[data-icon] > img').forEach(function (img) {
+    var icon = img.parentNode;
+    function ok()  { icon.classList.add('has-img'); }
+    function bad() { img.remove(); }
+    if (img.complete) { (img.naturalWidth ? ok : bad)(); }
+    else { img.addEventListener('load', ok); img.addEventListener('error', bad); }
+  });
+
+  // Siapkan animasi masuk (fade in / fade up) dengan jeda bertahap
+  var targets = document.querySelectorAll(
+    'main > .divider, main > section > *:not(.grid), main > section > .grid > *, header > *, footer > *'
+  );
+  targets.forEach(function (el) {
+    el.classList.add('reveal');
+    if (el.classList.contains('divider')) el.classList.add('fade');
+    var siblings = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal') || c === el; });
+    var i = Math.min(siblings.indexOf(el), 5);
+    el.style.setProperty('--d', (i * 0.09).toFixed(2) + 's');
+  });
+
+  function startReveal() {
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    var wait = Math.max(0, MIN_SHOW - (performance.now() - started));
+    setTimeout(function () {
+      loader.classList.add('hide');
+      document.body.classList.remove('loading');
+      startReveal();
+      setTimeout(function () { loader.remove(); }, 700);
+    }, wait);
+  }
+
+  if (document.readyState === 'complete') finish();
+  else window.addEventListener('load', finish);
+  setTimeout(finish, 5000);     // jaring pengaman kalau ada aset yang lambat
+})();
+</script>
+
+</body>
+</html>

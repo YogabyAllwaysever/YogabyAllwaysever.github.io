@@ -1,1 +1,166 @@
-This page under development. Please try again later
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#DB84FF">
+  <title>Proyek & Karya — YogabyAllwaysever</title>
+  <link rel="icon" type="image/png" href="/contents/images/profile-photo.jpeg">
+  <meta name="description" content="Daftar proyek dan karya pilihan YogabyAllwaysever. Web apps, CLI tools, dan eksperimen.">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS — path relatif karena di subfolder repositories/ -->
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout-effects.css">
+</head>
+<!-- CATATAN: TANPA class="loading" → tidak ada loading screen -->
+<body>
+
+<script>
+  // Init tema (anti-FOUC) — tetap inline di awal body
+  (function(){
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply(){ document.body.classList.toggle('dark', mq.matches); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  })();
+</script>
+
+<!-- CATATAN: TANPA #bg-scene → tidak ada parallax background -->
+
+<!-- TOP APP BAR — opt-in, pakai dari layout-effects.css -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="../index.html" class="topbar-brand">@YogabyAllwaysever</a>
+    <a href="#top" class="small-text">
+      <span>/repositories</span>
+    </a>
+  </div>
+</header>
+
+<!-- DRAWER — opt-in, link disesuaikan ke ../index.html -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="../index.html#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="../index.html#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="../index.html#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="../index.html#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="../index.html#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="../index.html#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="../index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- padding-top: 4.5rem buat kasih ruang buat topbar fixed -->
+<main class="responsive" id="top" style="padding-top: 4.5rem;">
+
+  <!-- HERO KECIL -->
+  <header class="padding">
+    <h1>Proyek &amp; Karya</h1>
+    <p><em>Semua yang pernah aku bangun — dari yang serius sampai eksperimen iseng.</em></p>
+    <div class="row">
+      <div class="shape burst medium slow-rotate primary-container"><i class="large">code</i></div>
+      <div class="shape flower small secondary"><i>favorite</i></div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- KATEGORI (visual only, bukan filter aktif) -->
+  <section class="padding">
+    <nav class="wrap">
+      <span class="chip fill"><i>apps</i><span>Web App</span></span>
+      <span class="chip"><i>terminal</i><span>CLI Tool</span></span>
+      <span class="chip"><i>palette</i><span>UI Framework</span></span>
+      <span class="chip"><i>menu_book</i><span>Publishing</span></span>
+    </nav>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GRID PROYEK -->
+  <section class="padding">
+  <h2>Semua Proyek</h2>
+
+<div class="grid">
+  <!-- repobuilder:start projects -->
+      <article class="card s12 m6 l4">
+        <div class="shape very-sunny large primary"><i class="large" data-icon>book<img src="https://raw.githubusercontent.com/YogabyAllwaysever/epubCreator.js/refs/heads/main/assets/icons/icon-badge.png" alt="Ikon epubCreator.js"></i></div>
+        <h5>epubCreator.js</h5>
+        <p>Node.js CLI App buat bikin file EPUB. Dipakai juga buat novel-ku sendiri.</p>
+        <ul>
+          <li>Stacks: Node.js, JavaScript</li>
+          <li>Status: Masih Dikembangkan</li>
+          <li>Sejak: 2026</li>
+          <li>Peran: Owner</li>
+        </ul>
+        <progress class="wavy"></progress>
+        <a class="button responsive fill" href="stories/epubCreator.js.html"><i>auto_stories</i><span>Baca cerita lengkap</span></a>
+        <nav class="wrap">
+        <a class="button small fill" href="https://github.com/YogabyAllwaysever/epubCreator.js" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
+        <a class="button small border" href="https://github.com/YogabyAllwaysever/epubCreator.js/archive/refs/heads/main.zip" target="_blank" rel="noopener"><i>download</i><span>Download Repo</span></a>
+      </nav>
+      </article>
+      <!-- repobuilder:end projects -->
+</div>
+</section>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <section class="padding">
+    <h2>Punya ide kolaborasi?</h2>
+    <p>Mau bikin sesuatu bareng, atau sekadar ngobrol soal kode?</p>
+    <nav class="wrap">
+      <a class="button responsive fill" href="../index.html#kontak">
+        <i>mail</i><span>Ngobrol Yuk</span>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA · Dibuat dengan 💪 dan 💜</p>
+</footer>
+
+<!-- app.js — otomatis deteksi apa aja yang ada di DOM -->
+<script src="../assets/js/app.js" defer></script>
+
+</body>
+</html>

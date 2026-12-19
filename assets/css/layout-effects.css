@@ -1,0 +1,213 @@
+/* ===== Loading screen ===== */
+body.loading { overflow: hidden; }
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+#loader .shape { animation-duration: 3s; }
+
+/* ===== Background dinamis (fade on scroll) ===== */
+#bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+body:not(.loading) #bg-scene { opacity: 1; }
+
+#bg-image {
+  position: absolute;
+  inset: -4% 0;
+  background-image: var(--bg-image-url, url('contents/images/background-index.jpg'));
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  opacity: calc(var(--bg-base-opacity, 0.12) * var(--bg-scroll-fade, 1));
+  transform: translate3d(0, calc(var(--bg-scroll-y, 0) * 1px), 0) scale(1.05);
+  filter: saturate(0.92);
+  will-change: opacity, transform;
+  transition: opacity .2s linear;
+}
+body.dark #bg-image {
+  --bg-base-opacity: 0.30;
+  filter: brightness(0.72) saturate(0.85);
+}
+
+#bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--surface) 12%, transparent) 0%,
+    color-mix(in srgb, var(--surface) 42%, transparent) 48%,
+    var(--surface) 94%
+  );
+}
+body.dark #bg-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.10) 0%,
+    color-mix(in srgb, var(--surface) 50%, transparent) 48%,
+    var(--surface) 94%
+  );
+}
+
+main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Offset scroll untuk topbar ===== */
+main section[id], main header[id] {
+  scroll-margin-top: 4.75rem;
+}
+
+/* ===== Top App Bar ===== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: transform .3s ease, background-color .3s ease, border-color .3s ease, opacity .4s ease;
+  opacity: 0;
+  transform: translateY(-100%);
+}
+body:not(.loading) .topbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+.topbar.scrolled {
+  background: color-mix(in srgb, var(--surface-container) 82%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: color-mix(in srgb, var(--outline-variant) 60%, transparent);
+}
+.topbar.nav-hidden { transform: translateY(-110%); }
+
+.topbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  height: 3.5rem;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.topbar-btn {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  color: var(--on-surface);
+}
+.topbar-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  font-size: .98rem;
+  color: var(--on-surface);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-cta {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0 .9rem !important;
+  min-height: 2.25rem !important;
+}
+body.menu-open .topbar {
+  opacity: 0 !important;
+  transform: translateY(-110%) !important;
+  pointer-events: none !important;
+}
+body.menu-open { overflow: hidden; }
+
+/* ===== Drawer ===== */
+#menu-drawer.menu-drawer {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  z-index: 950 !important;
+  width: min(19rem, 86vw) !important;
+  max-width: min(19rem, 86vw) !important;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+  border-radius: 0 1.5rem 1.5rem 0 !important;
+  overflow-y: auto !important;
+  background: var(--surface-container-high) !important;
+  color: var(--on-surface) !important;
+}
+.drawer-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: .75rem !important;
+  width: 100% !important;
+  margin-bottom: .75rem !important;
+}
+.drawer-head > div:nth-child(2) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#menu-close {
+  margin-left: auto !important;
+  flex: 0 0 auto !important;
+}
+#menu-drawer nav.menu-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: .25rem !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#menu-drawer .menu-link {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: .85rem !important;
+  width: 100% !important;
+  padding: .7rem .9rem !important;
+  border-radius: 1.5rem !important;
+  text-align: left !important;
+  color: var(--on-surface) !important;
+  text-decoration: none !important;
+}
+#menu-drawer .menu-link i {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+#menu-drawer .menu-link span {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loader { transition: none; }
+}

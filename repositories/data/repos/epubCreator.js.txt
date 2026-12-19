@@ -1,0 +1,65 @@
+# ============================================================
+#  PROJECT CONFIG — epubCreator.js
+# ============================================================
+
+title = epubCreator.js
+tagline = Node.js CLI App buat bikin file EPUB. Dipakai juga buat novel-ku sendiri.
+kategori = CLI Tool
+status = active
+statuslabel = Masih Dikembangkan
+sejak = 2026
+sejaklabel = Sejak
+peran = Owner
+lisensi = MIT
+
+# ── Visual card ─────────────────────────────────────────────
+icon = https://raw.githubusercontent.com/YogabyAllwaysever/epubCreator.js/refs/heads/main/assets/icons/icon-badge.png
+iconalt = Ikon epubCreator.js
+iconfallback = book
+shape = very-sunny
+shapecolor = primary
+# hasprogress dikosongkan → auto true (status = active)
+
+# ── Urutan ──────────────────────────────────────────────────
+order = 1
+
+# ── Stack ───────────────────────────────────────────────────
+stack = ---
+Node.js
+JavaScript
+---
+
+# ── Tautan ──────────────────────────────────────────────────
+links = ---
+GitHub | https://github.com/YogabyAllwaysever/epubCreator.js | code | fill
+Download Repo | https://github.com/YogabyAllwaysever/epubCreator.js/archive/refs/heads/main.zip | download | border
+---
+
+# ── Stat ────────────────────────────────────────────────────
+stats = ---
+4 | kali update
+5 | kali kepikiran hal keren
+6 | file EPUB yang digenerate tool ini
+---
+
+# ── Cerita (HTML mentah) ────────────────────────────────────
+story = ---
+<p>Ini awalnya cuma akal-akalan pribadi. Waktu itu aku lagi mau terbitin Light Novel di Google Play Books dan bikin file .epub-nya langsung di Android pakai aplikasi bernama ZisE — sebenarnya app nya simpel, tapi iklannya enggak ada habisnya dan tawaran buat upgrade ke premiumnya bikin ganggu banget.</p>
+
+<p>Jadi, aku minta tolong DeepSeek buat ubah alur kerjanya jadi bikin web app buat bikin epub, pas itu susah banget, pengembangan ribet, dan bug UI yang gak ada habisnya.</p>
+
+<p>Aku nyerah. Namun tiba-tiba kepikiran kalau "bikin app terminal aja?". Dan memang pas banget kebetulan aku udah punya Termux (Aplikasi Terminal Linux Android).</p>
+
+<p>Dan akhirnya aku coba minta DeepSeek buat bikinin dengan semua yappingan-ku dan obrolan kayak orang podcast seharian. Dan akhirnya jadi juga.</p>
+
+<p>Dulu simpel banget di v1.0 nya. Kontrol masih pake <code>arguments</code> dan flag-flag untuk ngontrol eksekusinya. Pas itu aku benci dengan dependensi berat, tapi akhirnya terpaksa juga buat pake dependensi npm (Node Package Manager). Salah satunya dan yang paling krusial adalah <code>archive</code>.</p>
+
+<p>Dari situlah <code>epubcreator.js</code> mulai berkembang. Dan sekarang ada UI nya berbasis TUI (Text-based User Interface).</p>
+
+<h2>Status jujur</h2>
+
+<p>Jujur aku cinta banget sama tool ini. Bahkan karena tool ini tiap aku build EPUB dan langsung di upload di Google Play Books langsung valid tanpa error! Bangga banget.</p>
+---
+
+# ── Opsional ────────────────────────────────────────────────
+bgimage =

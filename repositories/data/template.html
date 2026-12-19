@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#DB84FF" />
+
+  <title>{{title}} — YogabyAllwaysever</title>
+  <link rel="icon" type="image/png" href="/contents/images/profile-photo.jpeg">
+  <meta name="description" content="{{tagline}}" />
+  <meta property="og:title" content="{{title}} — YogabyAllwaysever" />
+  <meta property="og:description" content="{{tagline}}" />
+  <meta property="og:type" content="article" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS -->
+  <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS — absolute, story page di /repositories/stories/ -->
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout-effects.css" />
+  <link rel="stylesheet" href="/assets/css/project.css" />
+</head>
+
+<body class="loading">
+
+<script>
+  (function () {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    document.body.classList.toggle('dark', mq.matches);
+  })();
+</script>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="shape loading-indicator"></div>
+  <p>Memuat cerita…</p>
+</div>
+
+<!-- BACKGROUND -->
+<div id="bg-scene" aria-hidden="true">
+  <div id="bg-image" style="--bg-image-url: url('{{bgimage}}');"></div>
+  <div id="bg-scrim"></div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="/index.html" class="topbar-brand">@YogabyAllwaysever</a>
+    <a href="/repositories/index.html" class="small-text">/...</a>
+    <a href="#top" class="small-text">/{{slug}}</a>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="/index.html#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="/index.html#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="/index.html#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="/index.html#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="/index.html#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="/index.html#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- MAIN -->
+<main class="project" id="top">
+
+  <header class="proj-header">
+    <p class="kicker small-text">{{kategori}}</p>
+    <h1>{{title}}</h1>
+    <p class="proj-tagline">{{tagline}}</p>
+    <div class="proj-badges">
+      {{badges}}
+    </div>
+  </header>
+
+  <section class="proj-meta" aria-label="Metadata proyek">
+    {{meta}}
+  </section>
+
+  {{links_block}}
+
+  <article class="proj-story">
+    {{story}}
+  </article>
+
+  {{stats_block}}
+
+  {{nav_block}}
+
+  <section class="back-link">
+    <a href="../index.html" class="button responsive fill small">
+      <i>home</i><span>Semua proyek</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA · Dibuat dengan 💪 dan 💜</p>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+
+</body>
+</html>

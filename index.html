@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#DB84FF">
+  <link rel="icon" type="image/png" href="/contents/images/profile-photo.jpeg">
   <title>YogabyAllwaysever — Penulis & Web Dev</title>
   <meta name="description" content="Yoga, penulis & web dev. Manusia biasa, makan nasi.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Tandai JS aktif lebih awal (animasi hanya jalan kalau JS hidup) -->
+  <!-- Tandai JS aktif lebih awal -->
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- BeerCSS CDN -->
@@ -16,448 +16,15 @@
   <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
   <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
 
-  <!-- 你的 favicon / og 标签可以加在这里 -->
-
-<style>
-  /* ===== Palet Material 3 dari warna aksen #DB84FF ===== */
-  :root,body.light{--primary:#8a37ae;--on-primary:#ffffff;--primary-container:#f8d8ff;--on-primary-container:#320047;--secondary:#69596d;--on-secondary:#ffffff;--secondary-container:#f1dcf4;--on-secondary-container:#231728;--tertiary:#815250;--on-tertiary:#ffffff;--tertiary-container:#ffdad8;--on-tertiary-container:#331111;--error:#ba1a1a;--on-error:#ffffff;--error-container:#ffdad6;--on-error-container:#410002;--background:#fffbff;--on-background:#1e1b1e;--surface:#fffbff;--on-surface:#1e1b1e;--surface-variant:#ebdfe9;--on-surface-variant:#4c444d;--outline:#7d747d;--outline-variant:#cec3cd;--inverse-surface:#332f33;--inverse-on-surface:#f6eff3;--inverse-primary:#ebb2ff;--shadow:#000;--scrim:#000;--surface-dim:#dfd8dc;--surface-bright:#fff7fb;--surface-container-lowest:#ffffff;--surface-container-low:#f9f1f6;--surface-container:#f4ecf0;--surface-container-high:#eee6ea;--surface-container-highest:#e8e0e5}
-  body.dark{--primary:#ebb2ff;--on-primary:#520071;--primary-container:#701894;--on-primary-container:#f8d8ff;--secondary:#d4c0d7;--on-secondary:#392c3d;--secondary-container:#504255;--on-secondary-container:#f1dcf4;--tertiary:#f5b7b5;--on-tertiary:#4c2524;--tertiary-container:#663b39;--on-tertiary-container:#ffdad8;--error:#ffb4ab;--on-error:#690005;--error-container:#93000a;--on-error-container:#ffb4ab;--background:#1e1b1e;--on-background:#e8e0e5;--surface:#1e1b1e;--on-surface:#e8e0e5;--surface-variant:#4c444d;--on-surface-variant:#cec3cd;--outline:#978e97;--outline-variant:#4c444d;--inverse-surface:#e8e0e5;--inverse-on-surface:#332f33;--inverse-primary:#8a37ae;--shadow:#000;--scrim:#000;--surface-dim:#151216;--surface-bright:#3c383c;--surface-container-lowest:#100d10;--surface-container-low:#1e1b1e;--surface-container:#221f22;--surface-container-high:#2c292c;--surface-container-highest:#373437}
-
-  /* ===== Reset aman lebar mobile ===== */
-  html, body {
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-  @supports (overflow: clip) {
-    html, body { overflow-x: clip; }
-  }
-  *, *::before, *::after {
-    box-sizing: border-box !important;
-  }
-  body {
-    overflow-wrap: anywhere;
-  }
-  img, svg, video, canvas, iframe, progress {
-    max-width: 100%;
-  }
-  main.responsive {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  /* ===== Netralkan negative margin / margin bawaan BeerCSS di grid, row, card, button ===== */
-  .grid {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    gap: 1rem !important;
-  }
-  .grid > * {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-  .row {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    max-width: 100% !important;
-    gap: 0.75rem !important;
-    flex-wrap: wrap !important;
-  }
-  .row > * {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    min-width: 0 !important;
-  }
-  .max {
-    min-width: 0 !important;
-    flex: 1 1 0% !important;
-  }
-  article.card, .card {
-    margin: 0 !important;
-    max-width: 100% !important;
-  }
-  article.card iframe {
-    display: block;
-    width: 100% !important;
-    border: 0;
-  }
-  nav {
-    width: 100%;
-    max-width: 100%;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  /* ===== List "Sudut penulisanku": paksa wrap, jangan nowrap/kepotong ===== */
-  ul.list {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 1rem !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    list-style: none !important;
-  }
-  ul.list > li {
-    display: flex !important;
-    align-items: flex-start !important;
-    flex-wrap: nowrap !important;
-    gap: 1rem !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    white-space: normal !important;
-    overflow: visible !important;
-  }
-  ul.list > li > .max {
-    flex: 1 1 0% !important;
-    min-width: 0 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-  }
-  ul.list > li .shape {
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-  }
-
-  /* ===== Judul utama: kata panjang tanpa spasi jangan sampai overwidth ===== */
-  h1 {
-    font-size: clamp(1.6rem, 6.8vw, 3.5625rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-  h2 {
-    font-size: clamp(1.5rem, 5.4vw, 2.5rem);
-    line-height: 1.15;
-    overflow-wrap: anywhere;
-  }
-  h3, h4, h5, h6 {
-    overflow-wrap: anywhere;
-  }
-
-  /* ===== Tombol: radius gede + hover jelas ===== */
-  a.button, button.button, .button {
-    margin: 0 !important;
-    max-width: 100% !important;
-    border-radius: 2rem !important;
-    transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease, border-color .25s ease !important;
-    position: relative;
-  }
-  
-  .chip {
-    border-radius: 2rem !important;
-    transition: background-color .2s ease, transform .2s ease;
-  }
-  
-  .button.responsive {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 3rem;
-    padding: 0.75rem 1.25rem !important;
-    white-space: normal !important;
-    line-height: 1.25;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    text-align: center;
-  }
-  .button.responsive > span {
-    white-space: normal !important;
-    overflow-wrap: anywhere;
-  }
-
-  /* ===== Loading screen ===== */
-  body.loading{overflow:hidden}
-  #loader{
-    position:fixed;inset:0;z-index:1000;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
-    background-color:var(--surface);color:var(--on-surface);
-    opacity:1;visibility:visible;
-    transition:opacity .6s ease,visibility .6s ease;
-  }
-  #loader.hide{opacity:0;visibility:hidden}
-  #loader .shape{animation-duration:3s}
-
-  /* ===== Animasi masuk: fade in & fade up ===== */
-  .js .reveal{
-    opacity:0;transform:translateY(1.75rem);
-    transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);
-    transition-delay:var(--d,0s);
-  }
-  .js .reveal.fade{transform:none}
-  .js .reveal.in{opacity:1;transform:none}
-
-  /* ===== Ikon proyek: <i><img> ===== */
-  i[data-icon] {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1em;
-    height: 1em;
-    overflow: hidden;
-  }
-  i[data-icon] > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
-  i[data-icon].has-img {
-    color: transparent;
-  }
-
-  /* ===== Footer ikon di tengah ===== */
-  footer .row { justify-content: center; }
-
-  @media (prefers-reduced-motion:reduce){
-    .js .reveal{opacity:1;transform:none;transition:none}
-    #loader{transition:none}
-    .shape,.shape>*{animation:none!important}
-    .button, .chip { transition: none !important; }
-  }
-  
-  /* ===== Background dinamis (fade on scroll) ===== */
-#bg-scene {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity .8s ease;
-}
-body:not(.loading) #bg-scene {
-  opacity: 1;
-}
-
-#bg-image {
-  position: absolute;
-  inset: -4% 0;
-  /* GANTI URL ini dengan gambarmu */
-  background-image: var(--bg-image-url, url('contents/images/background-index.jpg'));
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-
-  /* opacity = basis tema × hasil fade scroll */
-  opacity: calc(var(--bg-base-opacity, 0.12) * var(--bg-scroll-fade, 1));
-  transform: translate3d(0, calc(var(--bg-scroll-y, 0) * 1px), 0) scale(1.05);
-  filter: saturate(0.92);
-  will-change: opacity, transform;
-  transition: opacity .2s linear;
-}
-
-body.dark #bg-image {
-  --bg-base-opacity: 0.30;
-  filter: brightness(0.72) saturate(0.85);
-}
-
-/* Scrim agar teks tetap kebaca & menyatu ke --surface */
-#bg-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--surface) 12%, transparent) 0%,
-    color-mix(in srgb, var(--surface) 42%, transparent) 48%,
-    var(--surface) 94%
-  );
-}
-
-body.dark #bg-scrim {
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.10) 0%,
-    color-mix(in srgb, var(--surface) 50%, transparent) 48%,
-    var(--surface) 94%
-  );
-}
-
-/* Pastikan konten di atas background */
-main, footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===== Smooth scroll & offset buat topbar ===== */
-html { scroll-behavior: smooth; }
-main section[id], main header[id] { scroll-margin-top: 4.75rem; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-/* ===== Top App Bar ===== */
-.topbar {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 900;
-  padding-top: env(safe-area-inset-top, 0px);
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: transform .3s ease, background-color .3s ease, border-color .3s ease, opacity .4s ease;
-  opacity: 0;
-  transform: translateY(-100%);
-}
-body:not(.loading) .topbar {
-  opacity: 1;
-  transform: translateY(0);
-}
-.topbar.scrolled {
-  background: color-mix(in srgb, var(--surface-container) 82%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: color-mix(in srgb, var(--outline-variant) 60%, transparent);
-}
-.topbar.nav-hidden {
-  transform: translateY(-110%);
-}
-.topbar-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  height: 3.5rem;
-  padding: 0 1rem;
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-}
-.topbar-btn {
-  flex: 0 0 auto;
-  margin: 0 !important;
-  color: var(--on-surface);
-}
-.topbar-brand {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-weight: 700;
-  font-size: .98rem;
-  color: var(--on-surface);
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.topbar-cta {
-  flex: 0 0 auto;
-  margin: 0 !important;
-  padding: 0 .9rem !important;
-  min-height: 2.25rem !important;
-}
-
-/* Topbar langsung hilang saat menu dibuka */
-body.menu-open .topbar {
-  opacity: 0 !important;
-  transform: translateY(-110%) !important;
-  pointer-events: none !important;
-}
-
-body.menu-open {
-  overflow: hidden;
-}
-
-/* Drawer full height, di atas topbar, aman dari notch */
-#menu-drawer.menu-drawer {
-  position: fixed !important;
-  inset: 0 auto 0 0 !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
-  margin: 0 !important;
-  z-index: 950 !important;
-  width: min(19rem, 86vw) !important;
-  max-width: min(19rem, 86vw) !important;
-  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1rem calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
-  border-radius: 0 1.5rem 1.5rem 0 !important;
-  overflow-y: auto !important;
-  background: var(--surface-container-high) !important;
-  color: var(--on-surface) !important;
-}
-
-.drawer-head {
-  display: flex !important;
-  align-items: center !important;
-  gap: .75rem !important;
-  width: 100% !important;
-  margin-bottom: .75rem !important;
-}
-.drawer-head > div:nth-child(2) {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-}
-#menu-close {
-  margin-left: auto !important;
-  flex: 0 0 auto !important;
-}
-
-/* FIX item menu: full width, rata kiri, ikon & teks rapat */
-#menu-drawer nav.menu-nav {
-  display: flex !important;
-  flex-direction: column !important;
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;      /* kunci biar nggak rata tengah */
-  justify-content: flex-start !important;
-  gap: .25rem !important;
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-#menu-drawer .menu-link {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  gap: .85rem !important;
-  width: 100% !important;
-  padding: .7rem .9rem !important;
-  border-radius: 1.5rem !important;
-  text-align: left !important;
-  color: var(--on-surface) !important;
-  text-decoration: none !important;
-}
-
-#menu-drawer .menu-link i {
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  width: auto !important;
-  height: auto !important;
-}
-
-#menu-drawer .menu-link span {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  text-align: left !important;
-}
-</style>
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout-effects.css">
 </head>
 <body class="loading">
 
 <script>
-  // Mode gelap/terang mengikuti perangkat
+  // Mode gelap/terang mengikuti perangkat — init cepat (anti-FOUC)
   (function(){
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     function apply(){ document.body.classList.toggle('dark', mq.matches); }
@@ -466,20 +33,20 @@ body.menu-open {
   })();
 </script>
 
-<!-- BACKGROUND DINAMIS -->
+<!-- BACKGROUND DINAMIS (opt-in) -->
 <div id="bg-scene" aria-hidden="true">
   <div id="bg-image"></div>
   <div id="bg-scrim"></div>
 </div>
 
-<!-- LOADING SCREEN -->
+<!-- LOADING SCREEN (opt-in) -->
 <div id="loader" role="status" aria-live="polite">
   <div class="shape loading-indicator extra fast-rotate"></div>
   <small>Memuat…</small>
 </div>
 <noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
 
-<!-- TOP APP BAR -->
+<!-- TOP APP BAR (opt-in) -->
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
     <button class="circle transparent topbar-btn" id="menu-btn" aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
@@ -529,8 +96,10 @@ body.menu-open {
 
   <!-- HEADER / HERO -->
   <header class="padding" style="margin-top: clamp(8rem, 26vh, 25em)">
-    <!-- Expressive shapes: dekorasi hero -->
-    <div class="shape sided-cookie9 extra fast-rotate"><Img class="shape sided-cookie9 large" src="contents/images/profile-photo.jpeg"></div>
+    <!-- Expressive shapes: dekorasi hero (shape ganda sengaja buat bingkai + masker foto) -->
+    <div class="shape sided-cookie9 extra fast-rotate">
+      <img class="shape sided-cookie9 large" src="contents/images/profile-photo.jpeg" alt="Foto profil Yoga Pradana Ismail">
+    </div>
     <h1>Yoga Pradana Ismail</h1><span>@YogabyAllwaysever</span>
     <h5><em>"Manusia biasa, makan nasi"</em></h5>
     <div class="row">
@@ -552,7 +121,6 @@ body.menu-open {
       <strong>Tapi, aku berhasil membuat karya</strong> dari hasil melihat layar itu.
     </p>
 
-    <!-- Chip minat -->
     <nav class="wrap">
       <button class="chip fill"><i>edit</i><span>Penulis</span></button>
       <button class="chip fill"><i>code</i><span>Web Dev</span></button>
@@ -591,82 +159,39 @@ body.menu-open {
 
   <div class="divider"></div>
 
-  <!-- PROYEK -->
-  <section id="proyek" class="padding">
-    <h2>Proyek dan Karya Pilihan</h2>
-    <h4>Karya hasil "coding" aku.</h4>
+<!-- PROYEK -->
+<section id="proyek" class="padding">
+  <h2>Proyek dan Karya Pilihan</h2>
+  <h4>Karya hasil "coding" aku.</h4>
 
-    <div class="grid">
-
-      <!-- epubCreator.js -->
+  <div class="grid">
+    <!-- repobuilder:start projects -->
       <article class="card s12 m6 l4">
-        <div class="shape puffy large primary">
-          <i class="large" data-icon>menu_book<img src="https://raw.githubusercontent.com/YogabyAllwaysever/epubCreator.js/refs/heads/main/assets/icons/icon-badge.png" alt="Ikon epubCreator.js"></i>
-        </div>
+        <div class="shape very-sunny large primary"><i class="large" data-icon>book<img src="https://raw.githubusercontent.com/YogabyAllwaysever/epubCreator.js/refs/heads/main/assets/icons/icon-badge.png" alt="Ikon epubCreator.js"></i></div>
         <h5>epubCreator.js</h5>
-        <p>
-          Sebuah <strong>Node.js CLI App</strong> yang aku pake juga buat bikin <em>EPUB</em> novel-ku juga.
-          Kalian boleh pake juga kok
-        </p>
+        <p>Node.js CLI App buat bikin file EPUB. Dipakai juga buat novel-ku sendiri.</p>
         <ul>
           <li>Stacks: Node.js, JavaScript</li>
           <li>Status: Masih Dikembangkan</li>
-          <li>Dari tahun: 2026</li>
+          <li>Sejak: 2026</li>
           <li>Peran: Owner</li>
         </ul>
         <progress class="wavy"></progress>
+        <a class="button responsive fill" href="repositories/stories/epubCreator.js.html"><i>auto_stories</i><span>Baca cerita lengkap</span></a>
         <nav class="wrap">
-          <a class="button small" href="https://github.com/YogabyAllwaysever/epubCreator.js" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
-          <a class="button small border" href="https://github.com/YogabyAllwaysever/epubCreator.js/blob/main/LICENSE" target="_blank" rel="noopener"><i>balance</i><span>Lisensi MIT</span></a>
-        </nav>
+        <a class="button small fill" href="https://github.com/YogabyAllwaysever/epubCreator.js" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
+        <a class="button small border" href="https://github.com/YogabyAllwaysever/epubCreator.js/archive/refs/heads/main.zip" target="_blank" rel="noopener"><i>download</i><span>Download Repo</span></a>
+      </nav>
       </article>
+      <!-- repobuilder:end projects -->
+  </div>
 
-      <!-- MirAI -->
-      <article class="card s12 m6 l4">
-        <div class="shape ghost-ish large tertiary">
-          <i class="large" data-icon>smart_toy<img src="https://raw.githubusercontent.com/Allwaysever/MirAI/refs/heads/main/Assets/Favicon.png" alt="Ikon MirAI"></i>
-        </div>
-        <h5>MirAI</h5>
-        <p>
-          Proyek lama dan proyek website pertama aku. Inilah awal perjalanan programming aku.
-          Cuman sebuah web app chatbot yang berinteraksi dengan Gemini API menggunakan Vanilla Stack.
-        </p>
-        <ul>
-          <li>Stacks: HTML, JavaScript, CSS, SuperRoundedUI</li>
-          <li>Status: Archived</li>
-          <li>Tahun: 2025-2026</li>
-          <li>Peran: Owner</li>
-        </ul>
-        <nav class="wrap">
-          <a class="button small" href="https://github.com/Allwaysever/MirAI" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
-          <a class="button small fill" href="https://allwaysevermirai.netlify.app/" target="_blank" rel="noopener"><i>language</i><span>Lihat web nya</span></a>
-          <a class="button small border" href="https://github.com/Allwaysever/MirAI/blob/main/LICENSE" target="_blank" rel="noopener"><i>balance</i><span>Apache 2.0</span></a>
-        </nav>
-      </article>
-
-      <!-- Allwaysever Books -->
-      <article class="card s12 m6 l4">
-        <div class="shape clamshell large secondary">
-          <i class="large" data-icon>local_library<img src="https://gitlab.com/allwaysever/AllwayseverBooksAssets/raw/main/contents/images/Allwaysever%20Books%20logo.webp" alt="Ikon Allwaysever Books"></i>
-        </div>
-        <h5>Allwaysever Books</h5>
-        <p>Yoho, aku juga bikin e-publisher sendiri!</p>
-        <ul>
-          <li>Stacks: HTML, JavaScript, CSS, Firebase, Google Apps Script, SuperRoundedUI</li>
-          <li>Status: Masih Dikembangkan</li>
-          <li>Dari tahun: 2025</li>
-          <li>Peran: Owner</li>
-          <li>Visibilitas Repositori: Privat</li>
-        </ul>
-        <progress class="wavy"></progress>
-        <nav class="wrap">
-          <a class="button small" href="https://allwayseverbooks.netlify.app/" target="_blank" rel="noopener"><i>language</i><span>Buka situs</span></a>
-          <span class="chip small"><i>balance</i><span>Apache 2.0</span></span>
-        </nav>
-      </article>
-
-    </div>
-  </section>
+  <nav class="wrap" style="margin-top: 1rem;">
+    <a class="button responsive fill" href="repositories/index.html">
+      <i>folder</i><span>Lihat semua proyek</span>
+    </a>
+  </nav>
+</section>
 
   <div class="divider"></div>
 
@@ -704,11 +229,10 @@ body.menu-open {
 
     <div class="grid">
       <article class="card s12 m6">
-        <!-- GANTI src dengan embed link Spotify track/album kamu -->
         <iframe
           style="border-radius:25px;"
           src="https://open.spotify.com/embed/track/0xaRGIGTbfwqknPVyfdikD"
-          width="100%" height="152" frameBorder="0"
+          width="100%" height="152" frameborder="0"
           allowfullscreen=""
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy">
@@ -716,23 +240,21 @@ body.menu-open {
       </article>
 
       <article class="card s12 m6">
-        <!-- GANTI src dengan embed link Spotify track/album kamu -->
         <iframe
           style="border-radius:25px;"
           src="https://open.spotify.com/embed/track/2i6FB4SdTeNwxCt8XuZ2UH"
-          width="100%" height="152" frameBorder="0"
+          width="100%" height="152" frameborder="0"
           allowfullscreen=""
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy">
         </iframe>
       </article>
-      
+
       <article class="card s12 m6">
-        <!-- GANTI src dengan embed link Spotify track/album kamu -->
         <iframe
           style="border-radius:25px;"
           src="https://open.spotify.com/embed/track/09i8lafV49zAbBMyps7qG4"
-          width="100%" height="152" frameBorder="0"
+          width="100%" height="152" frameborder="0"
           allowfullscreen=""
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy">
@@ -747,7 +269,6 @@ body.menu-open {
   <section id="ngoprek" class="padding">
     <h2>Lagi Ngoprek Apa Sekarang?</h2>
     <div class="row">
-      <!-- Loading indicator ekspresif (M3 Expressive) -->
       <div class="shape loading-indicator large fast-rotate primary"></div>
       <p class="max">
         Saat ini lagi fokus eksplorasi bikin <strong>Node.js CLI App</strong>,
@@ -788,196 +309,10 @@ body.menu-open {
   <div class="row center-align">
     <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
   </div>
-  <p>Copyright © 2026-Sekarang <strong>YogabyAllwaysever</strong><br>Dilisensikan di bawah CC BY-SA<br>Dibuat dengan 💪 dan 💜</p>
+  <p>Copyright © 2026-Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA<br>Dibuat dengan 💪 dan 💜</p>
 </footer>
 
-<script>
-(function () {
-  var loader = document.getElementById('loader');
-  var MIN_SHOW = 1000;          // loading screen tampil minimal 1 detik
-  var started = performance.now();
-  var finished = false;
-
-  // Ikon proyek <i><img>: kalau gambar ada, sembunyikan teks ikon cadangan; kalau gagal, hapus <img>.
-  document.querySelectorAll('i[data-icon] > img').forEach(function (img) {
-    var icon = img.parentNode;
-    function ok()  { icon.classList.add('has-img'); }
-    function bad() { img.remove(); }
-    if (img.complete) { (img.naturalWidth ? ok : bad)(); }
-    else { img.addEventListener('load', ok); img.addEventListener('error', bad); }
-  });
-
-  // Siapkan animasi masuk (fade in / fade up) dengan jeda bertahap
-  var targets = document.querySelectorAll(
-    'main > .divider, main > section > *:not(.grid), main > section > .grid > *, header > *, footer > *'
-  );
-  targets.forEach(function (el) {
-    el.classList.add('reveal');
-    if (el.classList.contains('divider')) el.classList.add('fade');
-    var siblings = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal') || c === el; });
-    var i = Math.min(siblings.indexOf(el), 5);
-    el.style.setProperty('--d', (i * 0.09).toFixed(2) + 's');
-  });
-
-  function startReveal() {
-    if (!('IntersectionObserver' in window)) {
-      targets.forEach(function (el) { el.classList.add('in'); });
-      return;
-    }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
-    targets.forEach(function (el) { io.observe(el); });
-  }
-
-  function finish() {
-    if (finished) return;
-    finished = true;
-    var wait = Math.max(0, MIN_SHOW - (performance.now() - started));
-    setTimeout(function () {
-      loader.classList.add('hide');
-      document.body.classList.remove('loading');
-      startReveal();
-      setTimeout(function () { loader.remove(); }, 700);
-    }, wait);
-  }
-
-  if (document.readyState === 'complete') finish();
-  else window.addEventListener('load', finish);
-  setTimeout(finish, 5000);     // jaring pengaman kalau ada aset yang lambat
-})();
-
-(function () {
-  var root = document.documentElement;
-  var scene = document.getElementById('bg-scene');
-  if (!scene) return;
-
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight;
-    var y = window.scrollY || window.pageYOffset || 0;
-
-    // Mulai pudar sedikit setelah scroll, hilang total sebelum layar pertama habis
-    var fadeStart = vh * 0.08;
-    var fadeEnd   = vh * 0.92;
-
-    var p = (y - fadeStart) / (fadeEnd - fadeStart);
-    p = Math.max(0, Math.min(1, p));
-
-    var fade = 1 - p;
-    // smoothstep biar perpindahan opacity lebih halus
-    fade = fade * fade * (3 - 2 * fade);
-
-    root.style.setProperty('--bg-scroll-fade', fade.toFixed(3));
-
-    if (!reduced) {
-      root.style.setProperty('--bg-scroll-y', (y * 0.10).toFixed(1));
-    }
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
-})();
-
-(function () {
-  var topbar = document.getElementById('topbar');
-  var menuBtn = document.getElementById('menu-btn');
-  var menuClose = document.getElementById('menu-close');
-  var drawer = document.getElementById('menu-drawer');
-  if (!topbar || !drawer) return;
-
-  function isDrawerOpen() {
-    return drawer.open || drawer.classList.contains('active');
-  }
-
-  function syncMenuState() {
-    var open = isDrawerOpen();
-    document.body.classList.toggle('menu-open', open);
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) topbar.classList.add('nav-hidden');
-  }
-
-  function openDrawer() {
-    // Langsung sembunyikan topbar sebelum drawer muncul
-    document.body.classList.add('menu-open');
-    if (typeof ui === 'function') ui('#menu-drawer');
-    else drawer.classList.add('active');
-    syncMenuState();
-  }
-
-  function closeDrawer() {
-    if (typeof ui === 'function') ui('#menu-drawer');
-    else drawer.classList.remove('active');
-    document.body.classList.remove('menu-open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    syncMenuState();
-  }
-
-  if (menuBtn) {
-    menuBtn.addEventListener('click', function () {
-      if (isDrawerOpen()) closeDrawer();
-      else openDrawer();
-    });
-  }
-
-  if (menuClose) menuClose.addEventListener('click', closeDrawer);
-
-  // Tutup saat klik link menu
-  drawer.querySelectorAll('.menu-link').forEach(function (link) {
-    link.addEventListener('click', function () {
-      closeDrawer();
-    });
-  });
-
-  // Kalau drawer ditutup lewat backdrop / Esc oleh BeerCSS,
-  // MutationObserver bakal ngembaliin topbar otomatis.
-  new MutationObserver(syncMenuState).observe(drawer, {
-    attributes: true,
-    attributeFilter: ['class', 'open']
-  });
-
-  // Scroll behaviour topbar (solid saat scroll + auto-hide)
-  var lastY = window.scrollY || 0;
-  var ticking = false;
-
-  function updateBar() {
-    ticking = false;
-    var y = window.scrollY || 0;
-
-    topbar.classList.toggle('scrolled', y > 24);
-
-    // Jangan auto-hide kalau menu lagi buka
-    if (document.body.classList.contains('menu-open')) return;
-
-    if (y > lastY && y > 160) topbar.classList.add('nav-hidden');
-    else topbar.classList.remove('nav-hidden');
-
-    lastY = y;
-  }
-
-  window.addEventListener('scroll', function () {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(updateBar);
-    }
-  }, { passive: true });
-
-  updateBar();
-})();
-</script>
+<script src="assets/js/app.js" defer></script>
 
 </body>
 </html>

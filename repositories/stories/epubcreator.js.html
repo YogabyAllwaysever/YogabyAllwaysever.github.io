@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#DB84FF" />
+
+  <title>epubCreator.js — YogabyAllwaysever</title>
+  <link rel="icon" type="image/png" href="/contents/images/profile-photo.jpeg">
+  <meta name="description" content="Node.js CLI App buat bikin file EPUB. Dipakai juga buat novel-ku sendiri." />
+  <meta property="og:title" content="epubCreator.js — YogabyAllwaysever" />
+  <meta property="og:description" content="Node.js CLI App buat bikin file EPUB. Dipakai juga buat novel-ku sendiri." />
+  <meta property="og:type" content="article" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS -->
+  <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS — absolute, story page di /repositories/stories/ -->
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout-effects.css" />
+  <link rel="stylesheet" href="/assets/css/project.css" />
+</head>
+
+<body class="loading">
+
+<script>
+  (function () {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    document.body.classList.toggle('dark', mq.matches);
+  })();
+</script>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="shape loading-indicator"></div>
+  <p>Memuat cerita…</p>
+</div>
+
+<!-- BACKGROUND -->
+<div id="bg-scene" aria-hidden="true">
+  <div id="bg-image" style="--bg-image-url: url('/contents/images/background-index.jpg');"></div>
+  <div id="bg-scrim"></div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="/index.html" class="topbar-brand">@YogabyAllwaysever</a>
+    <a href="/repositories/index.html" class="small-text">/...</a>
+    <a href="#top" class="small-text">/epubCreator.js</a>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="/index.html#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="/index.html#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="/index.html#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="/index.html#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="/index.html#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="/index.html#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- MAIN -->
+<main class="project" id="top">
+
+  <header class="proj-header">
+    <p class="kicker small-text">CLI Tool</p>
+    <h1>epubCreator.js</h1>
+    <p class="proj-tagline">Node.js CLI App buat bikin file EPUB. Dipakai juga buat novel-ku sendiri.</p>
+    <div class="proj-badges">
+      <span class="status-badge status-active">Masih Dikembangkan</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">JavaScript</span>
+    </div>
+  </header>
+
+  <section class="proj-meta" aria-label="Metadata proyek">
+    
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">Node.js, JavaScript</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Masih Dikembangkan</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Sejak</span>
+        <span class="meta-value">2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Peran</span>
+        <span class="meta-value">Owner</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Lisensi</span>
+        <span class="meta-value">MIT</span>
+      </div>
+  </section>
+
+  <nav class="wrap">
+        <a class="button responsive fill" href="https://github.com/YogabyAllwaysever/epubCreator.js" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
+        <a class="button responsive border" href="https://github.com/YogabyAllwaysever/epubCreator.js/archive/refs/heads/main.zip" target="_blank" rel="noopener"><i>download</i><span>Download Repo</span></a>
+      </nav>
+
+  <article class="proj-story">
+    <p>Ini awalnya cuma akal-akalan pribadi. Waktu itu aku lagi mau terbitin Light Novel di Google Play Books dan bikin file .epub-nya langsung di Android pakai aplikasi bernama ZisE — sebenarnya app nya simpel, tapi iklannya enggak ada habisnya dan tawaran buat upgrade ke premiumnya bikin ganggu banget.</p>
+
+<p>Jadi, aku minta tolong DeepSeek buat ubah alur kerjanya jadi bikin web app buat bikin epub, pas itu susah banget, pengembangan ribet, dan bug UI yang gak ada habisnya.</p>
+
+<p>Aku nyerah. Namun tiba-tiba kepikiran kalau "bikin app terminal aja?". Dan memang pas banget kebetulan aku udah punya Termux (Aplikasi Terminal Linux Android).</p>
+
+<p>Dan akhirnya aku coba minta DeepSeek buat bikinin dengan semua yappingan-ku dan obrolan kayak orang podcast seharian. Dan akhirnya jadi juga.</p>
+
+<p>Dulu simpel banget di v1.0 nya. Kontrol masih pake <code>arguments</code> dan flag-flag untuk ngontrol eksekusinya. Pas itu aku benci dengan dependensi berat, tapi akhirnya terpaksa juga buat pake dependensi npm (Node Package Manager). Salah satunya dan yang paling krusial adalah <code>archive</code>.</p>
+
+<p>Dari situlah <code>epubcreator.js</code> mulai berkembang. Dan sekarang ada UI nya berbasis TUI (Text-based User Interface).</p>
+
+<h2>Status jujur</h2>
+
+<p>Jujur aku cinta banget sama tool ini. Bahkan karena tool ini tiap aku build EPUB dan langsung di upload di Google Play Books langsung valid tanpa error! Bangga banget.</p>
+  </article>
+
+  <section class="proj-stats" aria-label="Statistik proyek">
+      <div class="stat">
+        <strong>4</strong>
+        <span>kali update</span>
+      </div>
+      <div class="stat">
+        <strong>5</strong>
+        <span>kali kepikiran hal keren</span>
+      </div>
+      <div class="stat">
+        <strong>6</strong>
+        <span>file EPUB yang digenerate tool ini</span>
+      </div>
+    </section>
+
+  <nav class="proj-nav" aria-label="Navigasi proyek">
+      <span class="proj-nav-item prev disabled">
+        <span class="nav-direction"><i>arrow_left</i></span>
+        <span class="nav-title">—</span>
+      </span>
+      <span class="proj-nav-item next disabled">
+        <span class="nav-direction"><i>arrow_right</i></span>
+        <span class="nav-title">—</span>
+      </span>
+    </nav>
+
+  <section class="back-link">
+    <a href="../index.html" class="button responsive fill small">
+      <i>home</i><span>Semua proyek</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA · Dibuat dengan 💪 dan 💜</p>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+
+</body>
+</html>

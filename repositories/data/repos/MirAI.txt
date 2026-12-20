@@ -1,0 +1,92 @@
+# ============================================================
+#  PROJECT CONFIG — copy jadi MirAI.txt
+#  Format: key = value  (dukung juga key: value)
+#  Multi-line: key = --- ... ---
+#  Komentar: # di awal baris, atau " #" inline (kecuali quoted)
+# ============================================================
+
+title = MirAI
+tagline = Antarmuka web app Gemini API                   # 1 kalimat — deskripsi untuk card + story
+kategori = Web App                   # label PENDEK — Web App / CLI Tool / Publishing
+status = archived               # active | archived | passion | dead
+statuslabel = Diarsipkan               # kosong → auto dari status
+sejak = 2025-2026
+sejaklabel = Tahun            # "Sejak" / "Tahun" / dst
+peran = Owner
+lisensi = Apache 2.0
+
+# ── Override khusus root index.html (opsional) ─────────────
+# taglineroot =              # tagline versi root (kalau mau beda)
+# sejaklabelroot =           # label "Sejak" versi root (mis. "Dari tahun")
+# linksroot = --- ... ---    # tombol-tombol versi root
+
+# ── Visual card ─────────────────────────────────────────────
+icon = https://raw.githubusercontent.com/Allwaysever/MirAI/refs/heads/main/Assets/Favicon.png                         # URL ikon; kosong → pakai iconfallback
+iconalt = Logo MirAI                    # alt text gambar (kosong → "Ikon <title>")
+iconfallback = robot  # nama ikon Material
+shape = clamshell            # puffy | ghost-ish | clamshell | very-sunny
+shapecolor = secondary          # primary | secondary | tertiary
+# hasprogress = false              # true / false — JANGAN isi nama status
+                              # kosong → auto (active/passion = true)
+
+# ── Urutan (kecil = duluan di index & prev/next) ────────────
+order = 3
+
+# ── Stack ───────────────────────────────────────────────────
+stack = ---
+HTML
+Vanilla CSS
+Vanila JS
+Gemini API
+SuperRoundedUI
+Firebase
+Google Cloud
+---
+# satu item per baris
+# atau single-line: stack = Node.js, JavaScript
+
+# ── Tautan: Label | URL | ikon | style ──────────────────────
+#   style kosong = small  ·  fill  ·  border
+links = ---
+GitHub (Public Archive) | https://github.com/Allwaysever/MirAI | code | fill
+Website | https://allwaysevermirai.netlify.app | language
+---
+# contoh:
+# GitHub | https://github.com/... | code |
+# Buka Situs | https://... | language | fill
+# MIT | https://.../LICENSE | balance | border
+
+# ── Stat aneh (opsional): angka | label ─────────────────────
+stats = ---
+195 | commit
+9 | kali update
+2 | kali kepikiran unarchived
+---
+# contoh:
+# 47 | commit
+# 12 | kali rewrite
+
+# ── Cerita bebas — HTML MENTAH, bukan markdown ──────────────
+# ⚠️ Tulis tag HTML langsung. "## heading" akan tampil sebagai
+#    teks biasa. Wrap tiap paragraf dengan <p>...</p>.
+# ⚠️ Jangan taruh <article> atau <main> di dalam story — bisa
+#    merusak wrapper .proj-story.
+story = ---
+<p>Sebenarnya ini adalah project coding (atau vibecoding tepatnya) pertamaku.</p>
+
+<h2>Origin story</h2>
+<p>Berawal dari gabut di September 2025 buka Gemini pake fitur Canvas lalu aku minta dia generate aplikasi buat bisa chat sama AI. Hasilnya, aku ngeliat itu keren. Aku lalu coba copy file itu dan paste kodenya di ZArchiver. Aku buka, bisa jalan. Pas itu masih one file yang isinya kode JS, CSS, dan HTML itu. Lalu makin lama aku mulai banyak prompt, kayak tambahin loading screen</p>
+<p>dulu aku cuman belajar baca kode HTML dan CSS aja. Pas itu memang gabut banget sih, buka HTML nya aja pake protocol <code>content://</code> di Chrome.</p>
+<p>Sejak itu aku mulai paham tentang GitHub, cara Deploy ke Netlify, hingga pasang tools coding biar enak; salah satunya SHTTPS+ buat bikin server lokal biar nanti bisa aku tes sebelum akhirnya <code>git push</code>.
+<p>Dulu aku masih pake upload file di web GitHub hingga akhirnya aku malah ketagihan pas coba Git di Terminal PC Perpustakaan (serius, aku gak punya PC/laptop sampai cerita ini kutulis). Dan akhirnya pasang Termux di hp.</p>
+<p>Sekarang? Udah mulai paham tentang Vanilla Stack (HTML, CSS, JS) hingga akhirnya proyek ini tamat dan aku jadikan arsip di November 2026. Karena yaaa pengembangan web lain kayak Allwaysever Books</p>
+
+<h2>Yang tersulit</h2>
+<p>Jujur pas itu aku masih polos banget soal web development. Masih minta ke AI barat korporat yaitu Google Gemini dengan tambahan "tulis full code ya" bahkan saat ada bug aku sampai ngamuk-ngamuk. Hingga akhirnya aku pilih vibecoding dengan DeepSeek.</p>
+
+<h2>Status jujur</h2>
+<p>Jujur, aku agak kasihan sama ini proyek karena umurnya yang baru setahun udah ditinggalkan. Tapi ini dapat menjadi pelajaran buatku tentang web dev.</p>
+---
+
+# ── Opsional ────────────────────────────────────────────────
+bgimage =                     # kosong → /contents/images/background-index.jpg

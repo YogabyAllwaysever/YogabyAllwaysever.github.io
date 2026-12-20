@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#DB84FF" />
+
+  <title>MirAI — YogabyAllwaysever</title>
+  <link rel="icon" type="image/png" href="/contents/images/profile-photo.webp">
+  <meta name="description" content="Antarmuka web app Gemini API" />
+  <meta property="og:title" content="MirAI — YogabyAllwaysever" />
+  <meta property="og:description" content="Antarmuka web app Gemini API" />
+  <meta property="og:type" content="article" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS -->
+  <link href="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.css" rel="stylesheet" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/beercss@5.0.3/dist/cdn/beer.min.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/material-dynamic-colors@1.1.4/dist/cdn/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS — absolute, story page di /repositories/stories/ -->
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout-effects.css" />
+  <link rel="stylesheet" href="/assets/css/project.css" />
+</head>
+
+<body class="loading">
+
+<script>
+  (function () {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    document.body.classList.toggle('dark', mq.matches);
+  })();
+</script>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="shape loading-indicator"></div>
+  <p>Memuat cerita…</p>
+</div>
+
+<!-- BACKGROUND -->
+<div id="bg-scene" aria-hidden="true">
+  <div id="bg-image" style="--bg-image-url: url('# kosong → /contents/images/background-index.jpg');"></div>
+  <div id="bg-scrim"></div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="/index.html" class="topbar-brand">@YogabyAllwaysever</a>
+    <a href="/repositories/index.html" class="small-text">/...</a>
+    <a href="#top" class="small-text">/MirAI</a>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="/index.html#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="/index.html#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="/index.html#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="/index.html#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="/index.html#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="/index.html#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- MAIN -->
+<main class="project" id="top">
+
+  <header class="proj-header">
+    <p class="kicker small-text">Web App</p>
+    <h1>MirAI</h1>
+    <p class="proj-tagline">Antarmuka web app Gemini API</p>
+    <div class="proj-badges">
+      <span class="status-badge status-archived">Diarsipkan</span>
+        <span class="chip">HTML</span>
+        <span class="chip">Vanilla CSS</span>
+        <span class="chip">Vanila JS</span>
+        <span class="chip">Gemini API</span>
+        <span class="chip">SuperRoundedUI</span>
+        <span class="chip">Firebase</span>
+        <span class="chip">Google Cloud</span>
+    </div>
+  </header>
+
+  <section class="proj-meta" aria-label="Metadata proyek">
+    
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">HTML, Vanilla CSS, Vanila JS, Gemini API, SuperRoundedUI, Firebase, Google Cloud</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Diarsipkan</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tahun</span>
+        <span class="meta-value">2025-2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Peran</span>
+        <span class="meta-value">Owner</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Lisensi</span>
+        <span class="meta-value">Apache 2.0</span>
+      </div>
+  </section>
+
+  <nav class="wrap">
+        <a class="button responsive fill" href="https://github.com/Allwaysever/MirAI" target="_blank" rel="noopener"><i>code</i><span>GitHub (Public Archive)</span></a>
+        <a class="button responsive" href="https://allwaysevermirai.netlify.app" target="_blank" rel="noopener"><i>language</i><span>Website</span></a>
+      </nav>
+
+  <article class="proj-story">
+    <p>Sebenarnya ini adalah project coding (atau vibecoding tepatnya) pertamaku.</p>
+
+<h2>Origin story</h2>
+<p>Berawal dari gabut di September 2025 buka Gemini pake fitur Canvas lalu aku minta dia generate aplikasi buat bisa chat sama AI. Hasilnya, aku ngeliat itu keren. Aku lalu coba copy file itu dan paste kodenya di ZArchiver. Aku buka, bisa jalan. Pas itu masih one file yang isinya kode JS, CSS, dan HTML itu. Lalu makin lama aku mulai banyak prompt, kayak tambahin loading screen</p>
+<p>dulu aku cuman belajar baca kode HTML dan CSS aja. Pas itu memang gabut banget sih, buka HTML nya aja pake protocol <code>content://</code> di Chrome.</p>
+<p>Sejak itu aku mulai paham tentang GitHub, cara Deploy ke Netlify, hingga pasang tools coding biar enak; salah satunya SHTTPS+ buat bikin server lokal biar nanti bisa aku tes sebelum akhirnya <code>git push</code>.
+<p>Dulu aku masih pake upload file di web GitHub hingga akhirnya aku malah ketagihan pas coba Git di Terminal PC Perpustakaan (serius, aku gak punya PC/laptop sampai cerita ini kutulis). Dan akhirnya pasang Termux di hp.</p>
+<p>Sekarang? Udah mulai paham tentang Vanilla Stack (HTML, CSS, JS) hingga akhirnya proyek ini tamat dan aku jadikan arsip di November 2026. Karena yaaa pengembangan web lain kayak Allwaysever Books</p>
+
+<h2>Yang tersulit</h2>
+<p>Jujur pas itu aku masih polos banget soal web development. Masih minta ke AI barat korporat yaitu Google Gemini dengan tambahan "tulis full code ya" bahkan saat ada bug aku sampai ngamuk-ngamuk. Hingga akhirnya aku pilih vibecoding dengan DeepSeek.</p>
+
+<h2>Status jujur</h2>
+<p>Jujur, aku agak kasihan sama ini proyek karena umurnya yang baru setahun udah ditinggalkan. Tapi ini dapat menjadi pelajaran buatku tentang web dev.</p>
+  </article>
+
+  <section class="proj-stats" aria-label="Statistik proyek">
+      <div class="stat">
+        <strong>195</strong>
+        <span>commit</span>
+      </div>
+      <div class="stat">
+        <strong>9</strong>
+        <span>kali update</span>
+      </div>
+      <div class="stat">
+        <strong>2</strong>
+        <span>kali kepikiran unarchived</span>
+      </div>
+    </section>
+
+  <nav class="proj-nav" aria-label="Navigasi proyek">
+      <a class="proj-nav-item prev button responsive small" href="./epubCreator.js.html">
+        <span class="nav-direction"><i>arrow_left</i></span>
+        <span class="nav-title">epubCreator.js</span>
+      </a>
+      <span class="proj-nav-item next disabled">
+        <span class="nav-direction"><i>arrow_right</i></span>
+        <span class="nav-title">—</span>
+      </span>
+    </nav>
+
+  <section class="back-link">
+    <a href="../index.html" class="button responsive fill small">
+      <i>home</i><span>Semua proyek</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA <br>Dibuat dengan 💪 dan 💜</p>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+
+</body>
+</html>

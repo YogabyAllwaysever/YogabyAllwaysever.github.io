@@ -36,6 +36,15 @@
   --surface-container: #f4ecf0;
   --surface-container-high: #eee6ea;
   --surface-container-highest: #e8e0e5;
+  --content-max: 100%;
+  --story-max: 880px;
+  --text-max: 70ch;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --content-max: min(1400px, 78vw);
+  }
 }
 
 body.dark {

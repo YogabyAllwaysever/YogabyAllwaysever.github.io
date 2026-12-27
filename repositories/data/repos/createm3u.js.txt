@@ -1,0 +1,90 @@
+# ============================================================
+#  PROJECT CONFIG — copy jadi <slug>.txt
+#  Format: key = value  (dukung juga key: value)
+#  Multi-line: key = --- ... ---
+#  Komentar: # di awal baris, atau " #" inline (kecuali quoted)
+# ============================================================
+
+title = createm3u.js
+tagline = Bikin playlist m3u dengan mudah dan tanpa perlu skill CLI profesional # 1 kalimat — deskripsi untuk card + story
+kategori = CLI Tool                # label PENDEK — Web App / CLI Tool / Publishing
+status = active               # active | archived | passion | dead
+statuslabel = Masih Dikembangkan               # kosong → auto dari status
+sejak = 2026
+sejaklabel = Sejak            # "Sejak" / "Tahun" / dst
+peran = Owner
+lisensi = MIT
+
+# ── Override khusus root index.html (opsional) ─────────────
+# taglineroot =              # tagline versi root (kalau mau beda)
+# sejaklabelroot =           # label "Sejak" versi root (mis. "Dari tahun")
+# linksroot = --- ... ---    # tombol-tombol versi root
+
+# ── Visual card ─────────────────────────────────────────────
+icon =                        # URL ikon; kosong → pakai iconfallback
+iconalt =                     # alt text gambar (kosong → "Ikon <title>")
+iconfallback = queue  # nama ikon Material
+shape = puffy           # puffy | ghost-ish | clamshell | very-sunny
+shapecolor = tertiary          # primary | secondary | tertiary
+# hasprogress = true              # true / false — JANGAN isi nama status
+                              # kosong → auto (active/passion = true)
+
+# ── Urutan (kecil = duluan di index & prev/next) ────────────
+order = 2
+
+# ── Stack ───────────────────────────────────────────────────
+stack = ---
+Node.js
+JavaScript
+---
+# satu item per baris
+# atau single-line: stack = Node.js, JavaScript
+
+# ── Tautan: Label | URL | ikon | style ──────────────────────
+#   style kosong = small  ·  fill  ·  border
+links = ---
+GitHub | https://github.com/YogabyAllwaysever/createm3u.js | code | fill
+Download Repo | https://github.com/YogabyAllwaysever/createm3u.js/archive/refs/heads/main.zip | download | border
+---
+# contoh:
+# GitHub | https://github.com/... | code |
+# Buka Situs | https://... | language | fill
+# MIT | https://.../LICENSE | balance | border
+
+# ── Stat aneh (opsional): angka | label ─────────────────────
+stats = ---
+4 | kali berubah mekanisme
+2 | bulan bikin proyek ini
+5 | bulan nganggur
+---
+# contoh:
+# 47 | commit
+# 12 | kali rewrite
+
+# ── Cerita bebas — HTML MENTAH, bukan markdown ──────────────
+# ⚠️ Tulis tag HTML langsung. "## heading" akan tampil sebagai
+#    teks biasa. Wrap tiap paragraf dengan <p>...</p>.
+# ⚠️ Jangan taruh <article> atau <main> di dalam story — bisa
+#    merusak wrapper .proj-story.
+story = ---
+<p>Sebuah tool paling praktis..</p>
+
+<h2>Origin story</h2>
+<p>Yup. Aku ingin mengakui sekaligus memohon maaf ke Industri Anime. Aku adalah seorang "petani" akhir alias tukang download batch .rar Fansub Anime!</p>
+<p>Disuatu saat aku baru download anime baru. Saat itu aku harus ribet bikin playlist di VLC di hp aku buat bisa di play berurutan. Ngeselinnya. Pas aku nyoba hapus data VLC playlist nya ikut hilang. Jadinya harus bikin playlist dari nol lagi.</p>
+<p>Aku langsung kepikiran buat minta DeepSeek bikin Node CLI App yang fungsinya ngebuat file playlist .m3u dengan algoritma yang lumayan pinter di awal-awalnya.</p>
+<p>Pas itu masih pake mekanisme flag <code>--foo</code> salah-tiga nya itu <code>--anime</code>,<code>--music</code>,<code>--seriesvideo</code>. Dan sekarang udah ada TUI nya! Kayak<a href="epubCreator.js.html"><code>epubCreator.js</code></a></p>
+
+<h2>Yang tersulit</h2>
+<p>Yang paling sulit itu pas aku mau publish file ini ke npm dengan eksekusi global (alias pake /bin/ biar bisa di eksekusi tanpa ketik npx foo/node foo). Tapi hasilnya gagal dijalanin di Termux. Hingga akhirnya aku menyerah dan merekomendasikan <code>git clone</code> aja dari <a href="https://github.com/YogabyAllwaysever/createm3u.js">Repositori GitHub nya</a> atau download file <code>createm3u.js</code>-nya langsung dari GitHub</p>
+
+<h2>Status jujur</h2>
+<p>Jujur sorry banget buat Industri Anime yang dimana aku sang wibu akut masih nonton anime dengan cara yang mengecewakan. Semoga aku punya penghasilan biar bisa punya streaming services anime contohnya Crunchyroll sama Netflix</p>
+
+<h2>Fun Fact</h2>
+<p>Begonya aku. Sekarang aku simpan file-file anime di flashdisk yang dimana akses Termux ke USB Drive gitu kan terbatas banget. Jadinya aku kesusahan pake tool ini biar bisa jalan disana.</p>
+<p>Terus pengembangan <code>createm3u.js</code> ini sebenarnya sudah lebih awal sebelum <a href="epubCreator.js.html"><code>epubCreator.js</code></a> ya!</p>
+---
+
+# ── Opsional ────────────────────────────────────────────────
+bgimage = /contents/images/background-image_1.webp                   # kosong → /contents/images/background-index.jpg

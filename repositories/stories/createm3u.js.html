@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#DB84FF" />
+
+  <title>createm3u.js — YogabyAllwaysever</title>
+  <link rel="icon" type="image/png" href="/contents/images/profile-photo.webp">
+  <meta name="description" content="Bikin playlist m3u dengan mudah dan tanpa perlu skill CLI profesional" />
+  <meta property="og:title" content="createm3u.js — YogabyAllwaysever" />
+  <meta property="og:description" content="Bikin playlist m3u dengan mudah dan tanpa perlu skill CLI profesional" />
+  <meta property="og:type" content="article" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS -->
+  <link href="/assets/beercss/beer.min.css" rel="stylesheet" />
+  <script type="module" src="/assets/beercss/beer.min.js"></script>
+  <script type="module" src="/assets/material-dynamic-colors/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS — absolute, story page di /repositories/stories/ -->
+  <link rel="stylesheet" href="/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/layout-effects.css" />
+  <link rel="stylesheet" href="/assets/css/project.css" />
+</head>
+
+<body class="loading">
+
+<script>
+  (function () {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    document.body.classList.toggle('dark', mq.matches);
+  })();
+</script>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="shape loading-indicator"></div>
+  <p>Memuat cerita…</p>
+</div>
+
+<!-- BACKGROUND -->
+<div id="bg-scene" aria-hidden="true">
+  <div id="bg-image" style="--bg-image-url: url('/contents/images/background-image_1.webp');"></div>
+  <div id="bg-scrim"></div>
+</div>
+
+<!-- TOPBAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="/index.html" class="topbar-brand">@YogabyAllwaysever</a>
+    <a href="/repositories/index.html" class="small-text">/...</a>
+    <a href="#top" class="small-text">/createm3u.js</a>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="/index.html#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="/index.html#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="/index.html#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="/index.html#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="/index.html#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="/index.html#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- MAIN -->
+<main class="project" id="top">
+
+  <header class="proj-header">
+    <p class="kicker small-text">CLI Tool</p>
+    <h1>createm3u.js</h1>
+    <p class="proj-tagline">Bikin playlist m3u dengan mudah dan tanpa perlu skill CLI profesional</p>
+    <div class="proj-badges">
+      <span class="status-badge status-active">Masih Dikembangkan</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">JavaScript</span>
+    </div>
+  </header>
+
+  <section class="proj-meta" aria-label="Metadata proyek">
+    
+      <div class="meta-item">
+        <span class="meta-label">Stack</span>
+        <span class="meta-value">Node.js, JavaScript</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-value">Masih Dikembangkan</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Sejak</span>
+        <span class="meta-value">2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Peran</span>
+        <span class="meta-value">Owner</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Lisensi</span>
+        <span class="meta-value">MIT</span>
+      </div>
+  </section>
+
+  <nav class="wrap">
+        <a class="button responsive fill" href="https://github.com/YogabyAllwaysever/createm3u.js" target="_blank" rel="noopener"><i>code</i><span>GitHub</span></a>
+        <a class="button responsive border" href="https://github.com/YogabyAllwaysever/createm3u.js/archive/refs/heads/main.zip" target="_blank" rel="noopener"><i>download</i><span>Download Repo</span></a>
+      </nav>
+
+  <article class="proj-story">
+    <p>Sebuah tool paling praktis..</p>
+
+<h2>Origin story</h2>
+<p>Yup. Aku ingin mengakui sekaligus memohon maaf ke Industri Anime. Aku adalah seorang "petani" akhir alias tukang download batch .rar Fansub Anime!</p>
+<p>Disuatu saat aku baru download anime baru. Saat itu aku harus ribet bikin playlist di VLC di hp aku buat bisa di play berurutan. Ngeselinnya. Pas aku nyoba hapus data VLC playlist nya ikut hilang. Jadinya harus bikin playlist dari nol lagi.</p>
+<p>Aku langsung kepikiran buat minta DeepSeek bikin Node CLI App yang fungsinya ngebuat file playlist .m3u dengan algoritma yang lumayan pinter di awal-awalnya.</p>
+<p>Pas itu masih pake mekanisme flag <code>--foo</code> salah-tiga nya itu <code>--anime</code>,<code>--music</code>,<code>--seriesvideo</code>. Dan sekarang udah ada TUI nya! Kayak<a href="epubCreator.js.html"><code>epubCreator.js</code></a></p>
+
+<h2>Yang tersulit</h2>
+<p>Yang paling sulit itu pas aku mau publish file ini ke npm dengan eksekusi global (alias pake /bin/ biar bisa di eksekusi tanpa ketik npx foo/node foo). Tapi hasilnya gagal dijalanin di Termux. Hingga akhirnya aku menyerah dan merekomendasikan <code>git clone</code> aja dari <a href="https://github.com/YogabyAllwaysever/createm3u.js">Repositori GitHub nya</a> atau download file <code>createm3u.js</code>-nya langsung dari GitHub</p>
+
+<h2>Status jujur</h2>
+<p>Jujur sorry banget buat Industri Anime yang dimana aku sang wibu akut masih nonton anime dengan cara yang mengecewakan. Semoga aku punya penghasilan biar bisa punya streaming services anime contohnya Crunchyroll sama Netflix</p>
+
+<h2>Fun Fact</h2>
+<p>Begonya aku. Sekarang aku simpan file-file anime di flashdisk yang dimana akses Termux ke USB Drive gitu kan terbatas banget. Jadinya aku kesusahan pake tool ini biar bisa jalan disana.</p>
+<p>Terus pengembangan <code>createm3u.js</code> ini sebenarnya sudah lebih awal sebelum <a href="epubCreator.js.html"><code>epubCreator.js</code></a> ya!</p>
+  </article>
+
+  <section class="proj-stats" aria-label="Statistik proyek">
+      <div class="stat">
+        <strong>4</strong>
+        <span>kali berubah mekanisme</span>
+      </div>
+      <div class="stat">
+        <strong>2</strong>
+        <span>bulan bikin proyek ini</span>
+      </div>
+      <div class="stat">
+        <strong>5</strong>
+        <span>bulan nganggur</span>
+      </div>
+    </section>
+
+  <nav class="proj-nav" aria-label="Navigasi proyek">
+      <a class="proj-nav-item prev button responsive small" href="./epubCreator.js.html">
+        <span class="nav-direction"><i>arrow_left</i></span>
+        <span class="nav-title">epubCreator.js</span>
+      </a>
+      <a class="proj-nav-item next button responsive small" href="./MirAI.html">
+        <span class="nav-direction"><i>arrow_right</i></span>
+        <span class="nav-title">MirAI</span>
+      </a>
+    </nav>
+
+  <section class="back-link">
+    <a href="../index.html" class="button responsive fill small">
+      <i>home</i><span>Semua proyek</span>
+    </a>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA <br>Dibuat dengan 💪 dan 💜</p>
+</footer>
+
+<script src="/assets/js/app.js" defer></script>
+
+</body>
+</html>

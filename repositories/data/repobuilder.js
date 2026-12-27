@@ -271,8 +271,7 @@ function renderNav(prev, next) {
         <span class="nav-title">${esc(prev.title)}</span>
       </a>`
     : `<span class="proj-nav-item prev disabled">
-        <span class="nav-direction"><i>arrow_left</i></span>
-        <span class="nav-title">—</span>
+        <span class="nav-direction"><i>arrow_left</i><span class="nav-title">—</span></span>
       </span>`;
 
   const nextHtml = next
@@ -281,8 +280,7 @@ function renderNav(prev, next) {
         <span class="nav-title">${esc(next.title)}</span>
       </a>`
     : `<span class="proj-nav-item next disabled">
-        <span class="nav-direction"><i>arrow_right</i></span>
-        <span class="nav-title">—</span>
+        <span class="nav-direction"><i>arrow_right</i><span class="nav-title">—</span></span>
       </span>`;
 
   return `<nav class="proj-nav" aria-label="Navigasi proyek">

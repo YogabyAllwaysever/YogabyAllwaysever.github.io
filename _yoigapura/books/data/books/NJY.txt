@@ -1,0 +1,99 @@
+# ============================================
+#  METADATA BUKU — edit sesuai kebutuhan
+#  Setiap baris: key: value
+# ============================================
+
+# ID Buku - Kode unik buku (3 huruf, otomatis dari nama file)
+id: NJY
+
+# Judul buku
+title: Namanya Juga Yoga: pasti bisa yoga lah.
+
+# Nama penulis
+author: Yoi Gapura
+
+# Harga dalam Rupiah (0 untuk gratis)
+price: 0
+
+# Apakah ada diskon? (true/false)
+hasDiscount: false
+
+# Persentase diskon (0-100)
+discount: 0
+
+# Jumlah halaman
+pages: 88
+
+# Status: published, draft, prerelease
+status: published
+
+# Tanggal rilis (YYYY-MM-DD)
+releaseDate: 2026-07-25
+
+# Kode bahasa (id, en, dll)
+language: id
+
+# Penerbit
+publisher: Allwaysever Books
+
+# URL cover (kosong jika belum ada)
+cover: https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/NJY.webp
+
+# URL Google Play Books (kosong jika belum rilis)
+link: https://play.google.com/store/books/details?id=aln4EQAAQBAJ
+
+# Perkiraan waktu baca (contoh: 30 menit)
+readingTime: 1 jam
+
+# Ukuran file (contoh: 2.1 MB)
+fileSize: 17.40 MB
+
+# Kelompok usia (contoh: Semua Umur, 12+)
+ageGroup: 12+
+
+# Nama seri (kosong jika bukan seri)
+series: 
+
+# Nomor volume (kosong jika bukan seri)
+volume: 
+
+# Nomor QRBCN (opsional)
+qrbcn: 
+
+# Rating rata-rata (0-5)
+rating: 5
+
+# Jumlah pemberi rating
+ratingCount: 1
+
+# Deskripsi singkat (untuk tampilan di list)
+shortDescription: Seorang pemuda gabut bernama Yoga Pratama jadi fenomena dadakan setelah kalimat isengnya "namanya juga Yoga" bikin satu kota percaya bahwa nama bisa menentukan kemampuan.
+
+# Deskripsi lengkap (bisa pakai HTML)
+description: Seorang pemuda gabut bernama Yoga Pratama jadi fenomena dadakan setelah kalimat isengnya "namanya juga Yoga" bikin satu kota percaya bahwa nama bisa menentukan kemampuan. Dari situ, warga berbondong-bondong ganti nama jadi pose-pose yoga—mulai dari "Splits" sampai "Matematika" yang ganti jadi "Yoga Kedua." Tanpa pernah latihan, Yoga malah dianggap master yoga dan dibawa ke Himalaya buat ketemu Yogi sungguhan. Di tengah absurditas itu, dia harus berhadapan dengan Mbak Santi, instruktur yoga ambisius yang awalnya paling benci sama fenomena namanya sendiri.<br><br>Perjalanan Yoga dari sekadar modal nama sampai menemukan makna yoga yang sesungguhnya—dan cinta yang nggak pernah dia duga. Kisah komedi absurd tentang pencarian jati diri, di mana nama cuma bungkus, tapi isinya tetaplah diri sendiri.
+
+# Informasi tambahan (muncul di card katalog)
+info: Light Novel Komedi Fiksi
+
+# Tag (pisahkan dengan koma)
+tags: Komedi, Romansa, Fiksi, Slice of Life, Yoga
+
+# Subkategori (pisahkan koma)
+subcategory: Komedi, Romansa, Fiksi, Slice of Life
+
+# Fitur unggulan (pisahkan koma)
+features: 
+
+# Format file (EPUB, PDF, dll) (pisahkan koma)
+format: EPUB
+
+# Apakah buku ini tersedia dalam paket langganan? (true/false)
+subscriptions: false
+
+# Link halaman langganan (jika subscriptions=true)
+subscriptionslink:
+
+# ===== YOIGAPURA — DI BALIK LAYAR =====
+storyTagline: 
+story: ---
+---

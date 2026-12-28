@@ -1,0 +1,98 @@
+# ============================================
+#  METADATA BUKU — edit sesuai kebutuhan
+#  Setiap baris: key: value
+# ============================================
+
+# ID Buku - Kode unik buku (3 huruf, otomatis dari nama file)
+id: CPKv2
+
+# Judul buku
+title: Cinta Pindah Kelas: Tentang Rasa yang Ternyata Tak Sendiri (Vol. 2)
+
+# Nama penulis
+author: Yoi Gapura
+
+# Harga dalam Rupiah (0 untuk gratis)
+price: 15000
+
+# Apakah ada diskon? (true/false)
+hasDiscount: false
+
+# Persentase diskon (0-100)
+discount: 0
+
+# Jumlah halaman
+pages: 44
+
+# Status: published, draft, prerelease
+status: published
+
+# Tanggal rilis (YYYY-MM-DD)
+releaseDate: 2026-02-25
+
+# Kode bahasa (id, en, dll)
+language: id
+
+# Penerbit
+publisher: Allwaysever Books
+
+# URL cover (kosong jika belum ada)
+cover: https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv2.webp
+
+# URL Google Play Books (kosong jika belum rilis)
+link: https://play.google.com/store/books/details?id=2FvBEQAAQBAJ
+
+# Perkiraan waktu baca (contoh: 30 menit)
+readingTime: 26 menit
+
+# Ukuran file (contoh: 2.1 MB)
+fileSize: 7.58 MB
+
+# Kelompok usia (contoh: Semua Umur, 12+)
+ageGroup: 12+
+
+# Nama seri (kosong jika bukan seri)
+series: Cinta Pindah Kelas
+
+# Nomor volume (kosong jika bukan seri)
+volume: 2
+
+# Nomor QRBCN (opsional)
+qrbcn: 62-9118-4847-606
+
+# Rating rata-rata (0-5)
+rating: 4.5
+
+# Jumlah pemberi rating
+ratingCount: 3
+
+# Deskripsi singkat (untuk tampilan di list)
+shortDescription: Kelanjutan cerita Yondra dari Seri Cinta Pindah Kelas
+
+# Deskripsi lengkap (bisa pakai HTML)
+description: "Kamu beneran suka aku?"<br><br>Sebuah pertanyaan yang sangat sederhana namun mematikan bagiku. Masalahnya, ini Valentine! Sialnya, aku tepat diseberang kiri dia!<br><br>Aku Yondra, 13 Tahun, dari Jakarta. Aku akhirnya mulai merasakan ada romansa sekolah yang ku tunggu-tunggu yang dulu hanya bisa berharap saat nonton Anime Romance.<br><br>Tapi aku bingung. Soalnya, bocornya rahasia cinta ini di sekolah yang bahkan pacaran aja bisa bikin dikeluarin—itu bikin aku makin takut buat jawab sembarangan. Hingga akhirnya aku memilih jawaban seorang pengecut: "Jawabannya... Nanti"<br><br>Hingga akhirnya, setahun setelah pindah dari Jakarta—tepat di bulan Agustus, saat semua orang merayakan Girlfriend Day—aku memberanikan diri menembaknya dengan cara seorang pengecut. Tapi balasan yang kuterima malah berakhir dengan ini:<br><br>"Aku udah tau jawabannya dari lama."
+
+# Informasi tambahan (muncul di card katalog)
+info: Light Novel - Vol. 2
+# Tag (pisahkan dengan koma)
+tags: Persahabatan, Romasa, Sekolah, Light Novel
+
+# Subkategori (pisahkan koma)
+subcategory: Autofiksi, Romansa, Sekolah
+
+# Fitur unggulan (pisahkan koma)
+features: 
+
+# Format file (EPUB, PDF, dll) (pisahkan koma)
+format: EPUB
+
+# Apakah buku ini tersedia dalam paket langganan? (true/false)
+subscriptions: true
+
+# Link halaman langganan (jika subscriptions=true)
+subscriptionslink: https://sociabuzz.com/allwaysever/p/serial-cinta-pindah-kelas-9naf
+
+# ===== YOIGAPURA — DI BALIK LAYAR =====
+storyTagline: 
+story: ---
+---

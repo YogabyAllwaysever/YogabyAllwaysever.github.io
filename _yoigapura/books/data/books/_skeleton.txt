@@ -1,0 +1,27 @@
+# Kerangka buku baru. Komentar ditulis di barisnya sendiri.
+id:
+title:
+author: Yoi Gapura
+# published | prerelease | draft
+status: draft
+# YYYY-MM-DD
+releaseDate:
+publisher: Allwaysever Books
+cover:
+# dipakai hanya kalau publisher bukan Allwaysever Books
+link:
+pages:
+readingTime:
+ageGroup:
+series:
+volume:
+info:
+tags:
+features:
+shortDescription:
+description:
+
+# ===== YOIGAPURA — DI BALIK LAYAR =====
+storyTagline:
+story: ---
+---

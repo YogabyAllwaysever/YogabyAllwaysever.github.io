@@ -1,0 +1,99 @@
+# ============================================
+#  METADATA BUKU — edit sesuai kebutuhan
+#  Setiap baris: key: value
+# ============================================
+
+# ID Buku - Kode unik buku (3 huruf, otomatis dari nama file)
+id: CPKv5
+
+# Judul buku
+title: Cinta Pindah Kelas:  "Kita Impas, Ya?" (Vol. 5)
+
+# Nama penulis
+author: Yoi Gapura
+
+# Harga dalam Rupiah (0 untuk gratis)
+price: 15000
+
+# Apakah ada diskon? (true/false)
+hasDiscount: false
+
+# Persentase diskon (0-100)
+discount: 0
+
+# Jumlah halaman
+pages: 96
+
+# Status: published, draft, prerelease
+status: published
+
+# Tanggal rilis (YYYY-MM-DD)
+releaseDate: 2026-12-12
+
+# Kode bahasa (id, en, dll)
+language: id
+
+# Penerbit
+publisher: Allwaysever Books
+
+# URL cover (kosong jika belum ada)
+cover: https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv5.webp
+
+# URL Google Play Books (kosong jika belum rilis)
+link: https://play.google.com/store/books/details?id=FWE5EgAAQBAJ
+
+# Perkiraan waktu baca (contoh: 30 menit)
+readingTime: 45 menit
+
+# Ukuran file (contoh: 2.1 MB)
+fileSize: 14.88 MB
+
+# Kelompok usia (contoh: Semua Umur, 12+)
+ageGroup: 14+
+
+# Nama seri (kosong jika bukan seri)
+series: Cinta Pindah Kelas
+
+# Nomor volume (kosong jika bukan seri)
+volume: 5
+
+# Nomor QRBCN (opsional)
+qrbcn: 62-9118-2026-792
+
+# Rating rata-rata (0-5)
+rating: 0
+
+# Jumlah pemberi rating
+ratingCount: 0
+
+# Deskripsi singkat (untuk tampilan di list)
+shortDescription: Yondra sekarang melanjutkan hidup yang beneran tanpa Bunda.
+
+# Deskripsi lengkap (bisa pakai HTML)
+description: Setelah balik ke Jogja, saatnya menghilangkan rasa duka.<br><br>Aku Yondra, 14 tahun. Sekarang, aku harus melanjutkan hidup yang beneran tanpa Bunda. Senin itu, hampir semua guru mengucapkan "Turut berdukacita". Daripada sibuk mikirin nasib masa depan, aku mengajak Adesta, sahabat yang kukenal lewat WhatsApp, sepedaan ke Pantai Parangtritis.<br><br>Perjalanannya seru, menantang, dan nekat. Angin dingin pagi, terik sekering gurun, sampai akhirnya... ADUH!<br><br>Eh, kok Rahana ada di sini?
+
+# Informasi tambahan (muncul di card katalog)
+info: Light Novel - Vol. 5
+
+# Tag (pisahkan dengan koma)
+tags: Fiksi, Fiksi Remaja, Komedi Romantis, Slice of Life, Kehidupan Sekolah, Persahabatan, Autofiksi, Light Novel
+
+# Subkategori (pisahkan koma)
+subcategory: Fiksi, Fiksi Remaja, Komedi Romantis, Slice of Life, Kehidupan Sekolah, Persahabatan, Autofiksi, Light Novel
+
+# Fitur unggulan (pisahkan koma)
+features: 
+
+# Format file (EPUB, PDF, dll) (pisahkan koma)
+format: EPUB
+
+# Apakah buku ini tersedia dalam paket langganan? (true/false)
+subscriptions: true
+
+# Link halaman langganan (jika subscriptions=true)
+subscriptionslink:https://sociabuzz.com/allwaysever/p/serial-cinta-pindah-kelas-9naf
+
+# ===== YOIGAPURA — DI BALIK LAYAR =====
+storyTagline: 
+story: ---
+---

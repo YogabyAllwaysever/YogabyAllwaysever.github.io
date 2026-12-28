@@ -1,0 +1,99 @@
+# ============================================
+#  METADATA BUKU — edit sesuai kebutuhan
+#  Setiap baris: key: value
+# ============================================
+
+# ID Buku - Kode unik buku (3 huruf, otomatis dari nama file)
+id: CPKv1
+
+# Judul buku
+title: Cinta Pindah Kelas: Ketika Kota Berganti, Perasaan Ikut Berubah (Vol. 1)
+
+# Nama penulis
+author: Yoi Gapura
+
+# Harga dalam Rupiah (0 untuk gratis)
+price: 0
+
+# Apakah ada diskon? (true/false)
+hasDiscount: false
+
+# Persentase diskon (0-100)
+discount: 0
+
+# Jumlah halaman
+pages: 33
+
+# Status: published, draft, prerelease
+status: published
+
+# Tanggal rilis (YYYY-MM-DD)
+releaseDate: 2026-02-15
+
+# Kode bahasa (id, en, dll)
+language: id
+
+# Penerbit
+publisher: Allwaysever Books
+
+# URL cover (kosong jika belum ada)
+cover: https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv1.webp
+
+# URL Google Play Books (kosong jika belum rilis)
+link: https://play.google.com/store/books/details?id=vcS_EQAAQBAJ
+
+# Perkiraan waktu baca (contoh: 30 menit)
+readingTime: 17 menit
+
+# Ukuran file (contoh: 2.1 MB)
+fileSize: 10.97
+
+# Kelompok usia (contoh: Semua Umur, 12+)
+ageGroup: 12+
+
+# Nama seri (kosong jika bukan seri)
+series: Cinta Pindah Kelas
+
+# Nomor volume (kosong jika bukan seri)
+volume: 1
+
+# Nomor QRBCN (opsional)
+qrbcn: 62-9118-4536-848
+
+# Rating rata-rata (0-5)
+rating: 4.8
+
+# Jumlah pemberi rating
+ratingCount: 6
+
+# Deskripsi singkat (untuk tampilan di list)
+shortDescription: Seorang anak Jakarta bernama Yondra harus pindah ke Jogja akibat konflik keluarga. Di sekolah barunya, ia berjuang beradaptasi dengan lingkungan asing hingga tanpa sengaja jatuh hati pada Rahana, siswi pindahan yang duduk tepat di seberang mejanya. Saat perasaannya terbongkar lewat gosip kelas, Yondra dihadapkan pada pertanyaan sederhana yang mengubah hidupnya: berani jujur atau memilih diam.
+
+# Deskripsi lengkap (bisa pakai HTML)
+description: Aku Yondra, 12 tahun, dari Jakarta. Aku baru saja lulus SD dua bulan lalu. Tapi ternyata, Maret lalu aku terancam dan akhirnya, Juli ini aku harus bertemu dengan takdir yang mengubah seluruh hidupku: pindah ke Jogja dan memulai hidup baru dengan masuk MTs di sana.<br><br>Aku hanya pergi dengan Ayah, yang lain masih di Jakarta. Saat itu, aku lumayan tersiksa dengan keadaan di Jogja: bahasa Jawa yang tidak kupahami, adaptasi dengan lingkungan baru, serta tidak ada sosok ibu yang menemaniku hidup.<br><br>Namun, di tengah situasi yang membuatku harus merepotkan diri, ada seseorang yang membuatku penasaran: Rahana. Anak yang pindah dari kelas 7B, kelas Tahfizh yang pasti alim luar biasa.<br><br>Tapi, setelah beberapa bulan kemudian, kebocoran tentang aku suka Rahana mulai melebar satu kelas. Hingga akhirnya...<br><br>Aku tidak tahu apakah ini awal dari romansa sekolah yang aku tunggu, atau hidupku akan hancur untuk kedua kalinya. Tapi sebelum aku sempat menemukan jawabannya, dia memberikanku sebuah kertas di dalam laci mejaku dan itu tertulis—<br><br>"Kamu beneran suka aku?"
+
+# Informasi tambahan (muncul di card katalog)
+info: Light Novel - Vol. 1
+
+# Tag (pisahkan dengan koma)
+tags: Persahabatan, Romansa, Sekolah, Light Novel
+
+# Subkategori (pisahkan koma)
+subcategory: Autofiksi, Romansa, Sekolah
+
+# Fitur unggulan (pisahkan koma)
+features: Buku dan Series Pertama Yoi Gapura
+
+# Format file (EPUB, PDF, dll) (pisahkan koma)
+format: EPUB
+
+# Apakah buku ini tersedia dalam paket langganan? (true/false)
+subscriptions: true
+
+# Link halaman langganan (jika subscriptions=true)
+subscriptionslink: https://sociabuzz.com/allwaysever/p/serial-cinta-pindah-kelas-9naf
+
+# ===== YOIGAPURA — DI BALIK LAYAR =====
+storyTagline: 
+story: ---
+---

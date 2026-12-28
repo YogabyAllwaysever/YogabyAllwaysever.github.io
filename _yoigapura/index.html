@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3c70ba">
+  <title>Yoi Gapura— Penulis Novel</title>
+  <link rel="icon" type="image/png" href="/contents/images/yoigapura/profile-photo.webp">
+  <meta name="description" content="Novel karya Yoi Gapura dan cerita di balik layarnya.">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS CDN -->
+  <link href="/assets/beercss/beer.min.css" rel="stylesheet" />
+  <script type="module" src="/assets/beercss/beer.min.js"></script>
+  <script type="module" src="/assets/material-dynamic-colors/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS — path relatif karena di subfolder repositories/ -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout-effects.css">
+  <link rel="stylesheet" href="/assets/css/yoigapura.css" />
+</head>
+<!-- CATATAN: TANPA class="loading" → tidak ada loading screen -->
+<body>
+
+<script>
+  // Init tema (anti-FOUC) — tetap inline di awal body
+  (function(){
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply(){ document.body.classList.toggle('dark', mq.matches); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  })();
+</script>
+
+<!-- CATATAN: TANPA #bg-scene → tidak ada parallax background -->
+
+<!-- TOP APP BAR — opt-in, pakai dari layout-effects.css -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="#top" class="topbar-brand">@YoiGapura.writer</a>
+  </div>
+</header>
+
+<!-- DRAWER — opt-in, link disesuaikan ke ../index.html -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate tertiary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="/yoigapura/index.html" class="menu-link"><i>auto_stories</i><span>Beranda YoiGapura</span></a>
+    <a href="/index.html#kenalan" class="menu-link"><i>person</i><span>Kenalan</span></a>
+    <a href="/index.html#allwaysever" class="menu-link"><i>rocket_launch</i><span>Allwaysever</span></a>
+    <a href="/index.html#proyek" class="menu-link"><i>code</i><span>Proyek &amp; Karya</span></a>
+    <a href="/index.html#tulisan" class="menu-link"><i>edit_note</i><span>Sudut Penulisanku</span></a>
+    <a href="/index.html#musik" class="menu-link"><i>music_note</i><span>Lagu Favorit</span></a>
+    <a href="/index.html#ngoprek" class="menu-link"><i>build</i><span>Lagi Ngoprek</span></a>
+    <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<main class="responsive" id="top">
+  <header class="padding" style="margin-top: clamp(5rem, 14vh, 10rem)">
+    <h1>Yoi Gapura</h1>
+    <p>Novel-novelku, dan cerita di balik layarnya.</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <section id="books" class="padding">
+    <h2>Novel</h2>
+    <div>
+      <!-- bookbuilder:start books -->
+      <h4>Cinta Pindah Kelas</h4>
+      <div class="grid">
+      <article class="card s12 m6 l4">
+        <img class="book-cover" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv1.webp" alt="Sampul Cinta Pindah Kelas: Ketika Kota Berganti, Perasaan Ikut Berubah (Vol. 1)" loading="lazy">
+        <h5>Cinta Pindah Kelas: Ketika Kota Berganti, Perasaan Ikut Berubah (Vol. 1)</h5>
+        <p>Seorang anak Jakarta bernama Yondra harus pindah ke Jogja akibat konflik keluarga. Di sekolah barunya, ia berjuang beradaptasi dengan lingkungan asing hingga tanpa sengaja jatuh hati pada Rahana, siswi pindahan yang duduk tepat di seberang mejanya. Saat perasaannya terbongkar lewat gosip kelas, Yondra dihadapkan pada pertanyaan sederhana yang mengubah hidupnya: berani jujur atau memilih diam.</p>
+        <ul><li>Genre: Persahabatan, Romansa, Sekolah, Light Novel</li><li>Status: Terbit</li><li>Rilis: 2026-02-15</li><li>Halaman: 33</li><li>Waktu baca: 17 menit</li></ul>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv1" target="_blank" rel="noopener"><i>menu_book</i><span>Baca di Allwaysever Books</span></a>
+        
+      </article>
+      <article class="card s12 m6 l4">
+        <img class="book-cover" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv2.webp" alt="Sampul Cinta Pindah Kelas: Tentang Rasa yang Ternyata Tak Sendiri (Vol. 2)" loading="lazy">
+        <h5>Cinta Pindah Kelas: Tentang Rasa yang Ternyata Tak Sendiri (Vol. 2)</h5>
+        <p>Kelanjutan cerita Yondra dari Seri Cinta Pindah Kelas</p>
+        <ul><li>Genre: Persahabatan, Romasa, Sekolah, Light Novel</li><li>Status: Terbit</li><li>Rilis: 2026-02-25</li><li>Halaman: 44</li><li>Waktu baca: 26 menit</li></ul>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv2" target="_blank" rel="noopener"><i>menu_book</i><span>Baca di Allwaysever Books</span></a>
+        
+      </article>
+      <article class="card s12 m6 l4">
+        <img class="book-cover" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv3.webp" alt="Sampul Cinta Pindah Kelas: Hanya Sebuah Mimpi Buruk? (Vol. 3)" loading="lazy">
+        <h5>Cinta Pindah Kelas: Hanya Sebuah Mimpi Buruk? (Vol. 3)</h5>
+        <p>Yondra mengira ulang tahunnya yang ke-14 akan biasa saja, sampai sebuah flashdisk dari Rahana mengungkap rahasia: gadis pendiam di depannya adalah Aira Hana, VTuber idolanya. Namun, kebahagiaan itu sirna saat ia mendapat kabar duka sang ibu meninggal. Dalam perjalanan malam menuju Jakarta yang dilanda demonstrasi, Yondra harus belajar menghadapi duka, perpisahan, dan kenyataan hidup yang keras.</p>
+        <ul><li>Genre: persahabatan, romansa, light novel, duka</li><li>Status: Terbit</li><li>Rilis: 2026-04-11</li><li>Halaman: 67</li><li>Waktu baca: 41 menit</li></ul>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv3" target="_blank" rel="noopener"><i>menu_book</i><span>Baca di Allwaysever Books</span></a>
+        
+      </article>
+      <article class="card s12 m6 l4">
+        <img class="book-cover" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv4.webp" alt="Sampul Cinta Pindah Kelas: Pulang ke Ruang Tanpa Nama. (Vol. 4)" loading="lazy">
+        <h5>Cinta Pindah Kelas: Pulang ke Ruang Tanpa Nama. (Vol. 4)</h5>
+        <p>Lanjutan serial Cinta Pindah Kelas.</p>
+        <ul><li>Genre: Auto-fiksi, Duka, Slice of Life, Persahabatan, Romansa</li><li>Status: Terbit</li><li>Rilis: 2026-09-05</li><li>Halaman: 101</li><li>Waktu baca: - menit</li></ul>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv4" target="_blank" rel="noopener"><i>menu_book</i><span>Baca di Allwaysever Books</span></a>
+        
+      </article>
+      <article class="card s12 m6 l4">
+        <img class="book-cover" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv5.webp" alt="Sampul Cinta Pindah Kelas:  &quot;Kita Impas, Ya?&quot; (Vol. 5)" loading="lazy">
+        <h5>Cinta Pindah Kelas:  &quot;Kita Impas, Ya?&quot; (Vol. 5)</h5>
+        <p>Yondra sekarang melanjutkan hidup yang beneran tanpa Bunda.</p>
+        <ul><li>Genre: Fiksi, Fiksi Remaja, Komedi Romantis, Slice of Life, Kehidupan Sekolah, Persahabatan, Autofiksi, Light Novel</li><li>Status: Terbit</li><li>Rilis: 2026-12-12</li><li>Halaman: 96</li><li>Waktu baca: 45 menit</li></ul>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv5" target="_blank" rel="noopener"><i>menu_book</i><span>Baca di Allwaysever Books</span></a>
+        
+      </article>
+      </div>
+      <h4>Buku lepas</h4>
+      <div class="grid">
+      <article class="card s12 m6 l4">
+        <img class="book-cover" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/NJY.webp" alt="Sampul Namanya Juga Yoga: pasti bisa yoga lah." loading="lazy">
+        <h5>Namanya Juga Yoga: pasti bisa yoga lah.</h5>
+        <p>Seorang pemuda gabut bernama Yoga Pratama jadi fenomena dadakan setelah kalimat isengnya &quot;namanya juga Yoga&quot; bikin satu kota percaya bahwa nama bisa menentukan kemampuan.</p>
+        <ul><li>Genre: Komedi, Romansa, Fiksi, Slice of Life, Yoga</li><li>Status: Terbit</li><li>Rilis: 2026-07-25</li><li>Halaman: 88</li><li>Waktu baca: 1 jam</li></ul>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/NJY" target="_blank" rel="noopener"><i>menu_book</i><span>Baca di Allwaysever Books</span></a>
+        
+      </article>
+      </div>
+      <!-- bookbuilder:end books -->
+    </div>
+  </section>
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Konten dilisensikan di bawah CC BY-SA · Dibuat dengan 💪 dan 💜</p>
+</footer>
+
+<!-- app.js — otomatis deteksi apa aja yang ada di DOM -->
+<script src="/assets/js/app.js" defer></script>
+
+</body>
+</html>

@@ -14,7 +14,7 @@ YogabyAllwaysever.github.io
 ├── 404.html
 ├── LICENSE
 ├── assets
-│   ├── DESIGN.md # FILE INI
+│   ├── DESIGN.md
 │   ├── beercss
 │   │   ├── arch.svg
 │   │   ├── arrow.svg
@@ -313,32 +313,45 @@ YogabyAllwaysever.github.io
 │   │   ├── base.css
 │   │   ├── layout-effects.css
 │   │   ├── project.css
-│   │   └── tokens.css
+│   │   ├── tokens.css
+│   │   └── yoigapura.css
 │   ├── js
 │   │   └── app.js
 │   └── material-dynamic-colors
 │       └── material-dynamic-colors.min.js
 ├── contents
-│   ├── LICENSE # CC BY-SA
+│   ├── LICENSE
 │   └── images
-│       ├── background-index.jpg
+│       ├── background-image_1.webp
 │       ├── background-index.webp
 │       ├── profile-photo.jpeg
 │       └── profile-photo.webp
 ├── google5e114a58aff1b8b2.html
 ├── index.html
-└── repositories
-    ├── data
-    │   ├── repobuilder.js
-    │   ├── repos
-    │   │   ├── MirAI.txt
-    │   │   ├── _skeleton.txt
-    │   │   └── epubCreator.js.txt
-    │   └── template.html
+├── repositories
+│   ├── data
+│   │   ├── repobuilder.js
+│   │   ├── repos
+│   │   │   ├── MirAI.txt
+│   │   │   ├── _skeleton.txt
+│   │   │   ├── createm3u.js.txt
+│   │   │   └── epubCreator.js.txt
+│   │   └── template.html
+│   ├── index.html
+│   └── stories
+│       ├── MirAI.html
+│       ├── createm3u.js.html
+│       └── epubCreator.js.html
+└── yoigapura
     ├── index.html
-    └── stories
-        ├── MirAI.html
-        └── epubCreator.js.html
+    └── books
+        ├── data
+        │   ├── bookbuilder.js
+        │   ├── books
+        │   │   ├── CPKv1.txt
+        │   │   └── _skeleton.txt
+        │   └── template.html
+        └── stories
 ```
 
 ## 2. HTML Structure

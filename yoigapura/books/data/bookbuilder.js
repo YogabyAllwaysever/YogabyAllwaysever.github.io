@@ -71,7 +71,7 @@ function loadBooks() {
 const button = (href, icon, label, cls, ext) =>
   `<a class="button responsive ${cls}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><i>${icon}</i><span>${label}</span></a>`;
 const readButton = b => !b.readUrl ? '' :
-  button(b.readUrl, 'menu_book', b.own ? 'Baca di Allwaysever Books' : 'Baca buku', 'fill', true);
+  button(b.readUrl, 'menu_book', b.own ? 'Buka di website Allwaysever Books' : 'Baca buku', 'fill', true);
 const cover = b => !b.cover ? '' :
   `<img class="book-cover" src="${esc(b.cover)}" alt="Sampul ${esc(b.title)}" loading="lazy">`;
 const facts = b => [['Penulis', b.author], ['Seri', b.series && `${b.series}${b.volume ? ` (Vol. ${b.volume})` : ''}`],
@@ -81,19 +81,20 @@ function card(b) {
   const meta = [['Genre', b.tags], ['Status', STATUS[b.status][0]], ['Rilis', b.releaseDate], ['Halaman', b.pages], ['Waktu baca', b.readingTime]]
     .filter(x => x[1]).map(([k, v]) => `<li>${k}: ${esc(v)}</li>`).join('');
   return `<article class="card s12 m6 l4">
+        <div class="padding">
         ${cover(b)}
-        <h5>${esc(b.title)}</h5>
+        <h4>${esc(b.title)}</h4>
         <p>${esc(b.shortDescription)}</p>
-        <ul>${meta}</ul>
         ${readButton(b)}
-        ${b.story ? button(`books/stories/${b.id}.html`, 'auto_stories', 'Di balik layar', 'border') : ''}
+        ${b.story ? button(`books/stories/${b.id}.html`, 'auto_stories', 'Cerita di balik layar', 'border') : ''}
+        </div>
       </article>`;
 }
 
 function shelf(books) {
   const groups = new Map();
   for (const b of books) {
-    const k = b.series || 'Buku lepas';
+    const k = b.series || 'Buku lain';
     groups.set(k, [...(groups.get(k) || []), b]);
   }
   return [...groups].map(([name, bs]) => `<h4>${esc(name)}</h4>
@@ -116,7 +117,8 @@ function story(tpl, b, prev, next) {
     meta: facts(b).map(([k, x]) => `<div class="meta-item"><span class="meta-label">${k}</span><span class="meta-value">${esc(x)}</span></div>`).join('\n    '),
     links_block: readButton(b),
     features: list(b.features).map(x => `<li>${esc(x)}</li>`).join(''),
-    description: b.description || '', story: b.story,
+    story: `<h2>Cerita di balik layar</h2>${b.story}`,
+    description: `<h2>Sinopsis</h2>${b.description}` || '', 
     stats_block: stats.length ? `<section class="proj-stats" aria-label="Statistik buku">${stats.map(([n, l]) => `<div class="stat"><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('')}</section>` : '',
     nav_block: prev || next ? `<nav class="proj-nav" aria-label="Navigasi buku">${nav(prev, 'prev', 'arrow_left')}${nav(next, 'next', 'arrow_right')}</nav>` : ''
   };

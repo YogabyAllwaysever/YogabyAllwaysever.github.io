@@ -96,4 +96,7 @@ subscriptionslink:
 # ===== YOIGAPURA — DI BALIK LAYAR =====
 storyTagline: 
 story: ---
+<p>Berawal dari shitpost tentang "Yoga yang lagi Yoga lalu temen-temen Yoga bilang 'Wah Yoga, Yoga-mu bagus banget' lalu Yoga jawab 'Hehe makasih. Namanya juga Yoga, ya pasti bisa Yoga lah'" di grup WhatsApp aku dengan temen-temen. Lalu aku kepikiran buat DeepSeek novel komedi dari <em>joke</em> ini.</p>
+<p>Awalnya novel ini aku bikin untuk spesimen dari proyek <a href="/repositories/stories/epubCreator.js.html">epubCreator.js</a> tapi malah kepikiran buat sekalian publish (ya walaupun itu AI Slop).</p>
+<p>Tapi, tenang aja. Buku ini aku gak kasih harga alias GRATIS TIS-TIS-TIS!</p>
 ---

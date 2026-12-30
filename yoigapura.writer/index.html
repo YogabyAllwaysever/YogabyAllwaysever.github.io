@@ -40,6 +40,13 @@
   <div id="bg-scrim"></div>
 </div>
 
+<!-- LOADING SCREEN (opt-in) -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="shape loading-indicator extra fast-rotate"></div>
+  <small>Memuat…</small>
+</div>
+<noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
+
 <!-- TOP APP BAR — opt-in, pakai dari layout-effects.css -->
 <header class="topbar" id="topbar">
   <div class="topbar-inner">
@@ -67,7 +74,7 @@
   <div class="divider"></div>
 
   <nav class="menu-nav" aria-label="Navigasi utama">
-    <a href="/yoigapura/index.html" class="menu-link"><i>auto_stories</i><span>Beranda Yoi Gapura</span></a>
+    <a href="/yoigapura.writer/index.html" class="menu-link"><i>auto_stories</i><span>Beranda Yoi Gapura</span></a>
     <a href="/index.html" class="menu-link"><i>home</i><span>Beranda YogabyAllwaysever</span></a>
     <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
   </nav>
@@ -84,8 +91,8 @@
 <main class="responsive" id="top">
  <header class="padding" style="margin-top: clamp(8rem, 26vh, 25em)">
     <!-- Expressive shapes: dekorasi hero (shape ganda sengaja buat bingkai + masker foto) -->
-    <div class="shape sided-cookie9 extra fast-rotate">
-      <img class="shape sided-cookie9 large" src="/contents/images/yoigapura/webp/profile-photo.webp" alt="Foto profil Yoi Gapura">
+    <div class="shape sided-cookie12 extra fast-rotate">
+      <img class="shape sided-cookie12 large" src="/contents/images/yoigapura/webp/profile-photo.webp" alt="Foto profil Yoi Gapura">
     </div>
     <h1>Yoi Gapura</h1><span>@YoiGapura.writer</span>
     <h5><em>"YOI! Yoi Gapura is here!"</em></h5>
@@ -201,13 +208,38 @@
       <!-- bookbuilder:end books -->
     </div>
   </section>
+  
+   <div class="divider"></div>
+   
+   <!-- NGOBROL YUK -->
+  <section id="kontak-dan-links-yoigapura" class="padding">
+    <h2>Collab Yuk!</h2>
+    <p>
+      Mau ajak kolaborasi? Nulis proyek bareng? atau mau publish buku dengan Allwaysever Books? Sekedar nyari info? Mampir aku kesini:
+    </p>
+
+    <div class="grid">
+      <div class="s12 m6">
+        <a class="button responsive large" href="https://instagram.com/yoigapura.writer" target="_blank" rel="noopener"><i>photo_camera</i><span>Instagram · @yoigapura.writer</span></a>
+      </div>
+      <div class="s12 m6">
+        <a class="button responsive large" href="https://whatsapp.com/channel/0029Vb9W2ccJENxzqfKxhC0I" target="_blank" rel="noopener"><i>chat_bubble</i><span>WhatsApp Channel</span></a>
+      </div>
+      <div class="s12 m6">
+        <a class="button responsive large" href="https://allwayseverbooks.netlify.app/writersys/index.html" target="_blank" rel="noopener"><i>upload</i><span>writersys by Allwaysever Books</span></a>
+      </div>
+      <div class="s12 m6">
+        <a class="button responsive large fill" href="mailto:yogapradanaismail21@gmail.com"><i>mail</i><span>Kirim Email</span></a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="padding center-align">
   <div class="row center-align">
     <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
   </div>
-  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Dibuat dengan 💪 dan 💜</p>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Dibuat dengan 💪 dan 💙</p>
 </footer>
 
 <!-- app.js — otomatis deteksi apa aja yang ada di DOM -->

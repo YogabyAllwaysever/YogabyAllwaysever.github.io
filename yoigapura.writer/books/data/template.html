@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#3c70ba" />
 
   <title>{{title}} — Yoi Gapura</title>
-  <link rel="icon" type="image/png" href="/contents/images/yoigapura//webp/profile-photo.webp">
+  <link rel="icon" type="image/png" href="/contents/images/yoigapura/webp/profile-photo.webp">
   <meta name="description" content="{{summary}}" />
   <meta property="og:title" content="{{title}} — YoiGapura" />
   <meta property="og:description" content="{{summary}}" />
@@ -21,7 +21,7 @@
   <script type="module" src="/assets/beercss/beer.min.js"></script>
   <script type="module" src="/assets/material-dynamic-colors/material-dynamic-colors.min.js"></script>
 
-  <!-- Modular CSS — absolute, story page di /repositories/stories/ -->
+  <!-- Modular CSS — absolute, story page di /yoigapura.writer/books/stories/ -->
   <link rel="stylesheet" href="/assets/css/tokens.css" />
   <link rel="stylesheet" href="/assets/css/base.css" />
   <link rel="stylesheet" href="/assets/css/layout-effects.css" />
@@ -102,7 +102,7 @@
   <header class="proj-header">
     <p class="kicker">{{kicker}}</p>
     <h1>{{title}}</h1>
-    <p class="proj-tagline">{{tagline}}</p>
+    {{tagline_block}}
     <div class="proj-badges">
       {{badges}}
     </div>
@@ -117,9 +117,9 @@
   {{links_block}}
 
   <article class="proj-story">
-    <p>{{description}}</p>
-    <ul>{{features}}</ul>
     {{story}}
+    {{description}}
+    {{features_block}}
   </article>
 
   {{stats_block}}
@@ -127,7 +127,7 @@
   {{nav_block}}
 
   <section class="back-link">
-    <a href="../../index.html" class="button responsive fill small"><i>home</i><span>Semua buku</span></a>
+    <a href="../index.html" class="button responsive fill small"><i>home</i><span>Semua buku</span></a>
   </section>
 
 </main>

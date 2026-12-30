@@ -21,5 +21,15 @@ body.dark {
   --surface-dim:#111318; --surface-bright:#37393e; --surface-container-lowest:#0c0e13;
   --surface-container-low:#191c20; --surface-container:#1d2024; --surface-container-high:#282a2f; --surface-container-highest:#33353a;
 }
-.book-cover { display:block; width:100%; max-width:16rem; aspect-ratio:2/3; object-fit:cover; margin:0 auto 1rem; border-radius:.25rem .75rem .75rem .25rem; box-shadow:0 .5rem 1.25rem color-mix(in srgb, var(--shadow) 30%, transparent); }
-#books h4 { margin:2rem 0 1rem; }
+
+/* Etalase & katalog */
+.card .cover-book {
+  height: 260px;      /* sesuaikan angkanya */
+  width: auto;
+  max-width: 650px;
+  display: block;
+  margin-inline: auto;
+  object-fit: cover;
+  border-radius: 12px;
+}
+

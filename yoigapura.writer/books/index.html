@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3c70ba">
+  <title>Semua Buku — Yoi Gapura</title>
+  <link rel="icon" type="image/png" href="/contents/images/yoigapura/webp/profile-photo.webp">
+  <meta name="description" content="Katalog lengkap novel karya Yoi Gapura beserta cerita di balik layarnya.">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- BeerCSS -->
+  <link href="/assets/beercss/beer.min.css" rel="stylesheet" />
+  <script type="module" src="/assets/beercss/beer.min.js"></script>
+  <script type="module" src="/assets/material-dynamic-colors/material-dynamic-colors.min.js"></script>
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout-effects.css">
+  <link rel="stylesheet" href="/assets/css/yoigapura.css">
+</head>
+<!-- CATATAN: TANPA class="loading" → tidak ada loading screen -->
+<body>
+
+<script>
+  // Init tema (anti-FOUC) — tetap inline di awal body
+  (function(){
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply(){ document.body.classList.toggle('dark', mq.matches); }
+    apply();
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+  })();
+</script>
+
+<!-- CATATAN: TANPA #bg-scene → tidak ada parallax background -->
+
+<!-- TOP APP BAR -->
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <button class="circle transparent topbar-btn" id="menu-btn"
+            aria-label="Buka menu" aria-controls="menu-drawer" aria-expanded="false">
+      <i>menu</i>
+    </button>
+    <a href="../index.html" class="topbar-brand">@YoiGapura.writer</a>
+    <a href="#top" class="small-text">
+      <span>/books</span>
+    </a>
+  </div>
+</header>
+
+<!-- DRAWER -->
+<dialog id="menu-drawer" class="left menu-drawer" aria-label="Menu navigasi">
+  <div class="drawer-head">
+    <div class="shape flower small rotate secondary"><i class="small">favorite</i></div>
+    <div>
+      <h6 class="no-line">Navigasi</h6>
+      <small>YogabyAllwaysever</small>
+    </div>
+    <button class="circle transparent" id="menu-close" aria-label="Tutup menu">
+      <i>close</i>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <nav class="menu-nav" aria-label="Navigasi utama">
+    <a href="/yoigapura.writer/index.html" class="menu-link"><i>auto_stories</i><span>Beranda Yoi Gapura</span></a>
+    <a href="/index.html" class="menu-link"><i>home</i><span>Beranda YogabyAllwaysever</span></a>
+    <a href="/index.html#kontak" class="menu-link"><i>mail</i><span>Ngobrol Yuk</span></a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <div class="drawer-foot">
+    <a class="button responsive fill" href="https://github.com/YogabyAllwaysever" target="_blank" rel="noopener">
+      <i>code</i><span>GitHub Profile</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- padding-top: 4.5rem buat kasih ruang buat topbar fixed -->
+<main class="responsive" id="top" style="padding-top: 4.5rem;">
+
+  <!-- HERO KECIL -->
+  <header class="padding">
+    <h1>Semua Buku</h1>
+    <p><em>Katalog lengkap novel dan buku yang aku buat.</em></p>
+    <div class="row">
+      <div class="shape burst medium slow-rotate primary-container"><i class="large">book</i></div>
+      <div class="shape flower small secondary"><i>favorite</i></div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- GENRE (visual only, bukan filter aktif) -->
+  <section class="padding">
+    <nav class="wrap">
+      <span class="chip fill"><i>favorite</i><span>Romance</span></span>
+      <span class="chip"><i>theater_comedy</i><span>Comedy</span></span>
+      <span class="chip"><i>explore</i><span>Adventure</span></span>
+      <span class="chip"><i>sentiment_satisfied</i><span>Slice of Life</span></span>
+    </nav>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- KATALOG BUKU (marker di luar .grid karena dikelompokkan per seri) -->
+  <section id="books" class="padding">
+    <h2>Katalog Buku</h2>
+    <div style="margin-top: 2em" class="padding">
+      <!-- bookbuilder:start books -->
+      <h4>Cinta Pindah Kelas</h4>
+      <div class="grid">
+      <article class="card s12 m6 l4">
+        <div class="padding">
+        <img class="cover-book" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv1.webp" alt="Sampul Cinta Pindah Kelas: Ketika Kota Berganti, Perasaan Ikut Berubah (Vol. 1)" loading="lazy">
+        <h4>Cinta Pindah Kelas: Ketika Kota Berganti, Perasaan Ikut Berubah (Vol. 1)</h4>
+        <p>Seorang anak Jakarta bernama Yondra harus pindah ke Jogja akibat konflik keluarga. Di sekolah barunya, ia berjuang beradaptasi dengan lingkungan asing hingga tanpa sengaja jatuh hati pada Rahana, siswi pindahan yang duduk tepat di seberang mejanya. Saat perasaannya terbongkar lewat gosip kelas, Yondra dihadapkan pada pertanyaan sederhana yang mengubah hidupnya: berani jujur atau memilih diam.</p>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv1" target="_blank" rel="noopener"><i>menu_book</i><span>Buka di website Allwaysever Books</span></a>
+        
+        </div>
+      </article>
+      <article class="card s12 m6 l4">
+        <div class="padding">
+        <img class="cover-book" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv2.webp" alt="Sampul Cinta Pindah Kelas: Tentang Rasa yang Ternyata Tak Sendiri (Vol. 2)" loading="lazy">
+        <h4>Cinta Pindah Kelas: Tentang Rasa yang Ternyata Tak Sendiri (Vol. 2)</h4>
+        <p>Kelanjutan cerita Yondra dari Seri Cinta Pindah Kelas</p>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv2" target="_blank" rel="noopener"><i>menu_book</i><span>Buka di website Allwaysever Books</span></a>
+        
+        </div>
+      </article>
+      <article class="card s12 m6 l4">
+        <div class="padding">
+        <img class="cover-book" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv3.webp" alt="Sampul Cinta Pindah Kelas: Hanya Sebuah Mimpi Buruk? (Vol. 3)" loading="lazy">
+        <h4>Cinta Pindah Kelas: Hanya Sebuah Mimpi Buruk? (Vol. 3)</h4>
+        <p>Yondra mengira ulang tahunnya yang ke-14 akan biasa saja, sampai sebuah flashdisk dari Rahana mengungkap rahasia: gadis pendiam di depannya adalah Aira Hana, VTuber idolanya. Namun, kebahagiaan itu sirna saat ia mendapat kabar duka sang ibu meninggal. Dalam perjalanan malam menuju Jakarta yang dilanda demonstrasi, Yondra harus belajar menghadapi duka, perpisahan, dan kenyataan hidup yang keras.</p>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv3" target="_blank" rel="noopener"><i>menu_book</i><span>Buka di website Allwaysever Books</span></a>
+        
+        </div>
+      </article>
+      <article class="card s12 m6 l4">
+        <div class="padding">
+        <img class="cover-book" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv4.webp" alt="Sampul Cinta Pindah Kelas: Pulang ke Ruang Tanpa Nama. (Vol. 4)" loading="lazy">
+        <h4>Cinta Pindah Kelas: Pulang ke Ruang Tanpa Nama. (Vol. 4)</h4>
+        <p>Lanjutan serial Cinta Pindah Kelas.</p>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv4" target="_blank" rel="noopener"><i>menu_book</i><span>Buka di website Allwaysever Books</span></a>
+        
+        </div>
+      </article>
+      <article class="card s12 m6 l4">
+        <div class="padding">
+        <img class="cover-book" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/CPKv5.webp" alt="Sampul Cinta Pindah Kelas:  &quot;Kita Impas, Ya?&quot; (Vol. 5)" loading="lazy">
+        <h4>Cinta Pindah Kelas:  &quot;Kita Impas, Ya?&quot; (Vol. 5)</h4>
+        <p>Yondra sekarang melanjutkan hidup yang beneran tanpa Bunda.</p>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/CPKv5" target="_blank" rel="noopener"><i>menu_book</i><span>Buka di website Allwaysever Books</span></a>
+        
+        </div>
+      </article>
+      </div>
+      <h4>Buku lain</h4>
+      <div class="grid">
+      <article class="card s12 m6 l4">
+        <div class="padding">
+        <img class="cover-book" src="https://glcdn.githack.com/allwaysever/AllwayseverBooksAssets/raw/main/Images/Covers/NJY.webp" alt="Sampul Namanya Juga Yoga: pasti bisa yoga lah." loading="lazy">
+        <h4>Namanya Juga Yoga: pasti bisa yoga lah.</h4>
+        <p>Seorang pemuda gabut bernama Yoga Pratama jadi fenomena dadakan setelah kalimat isengnya &quot;namanya juga Yoga&quot; bikin satu kota percaya bahwa nama bisa menentukan kemampuan.</p>
+        <a class="button responsive fill" href="https://allwayseverbooks.netlify.app/bookdetail/NJY" target="_blank" rel="noopener"><i>menu_book</i><span>Buka di website Allwaysever Books</span></a>
+        <a class="button responsive border" href="stories/NJY.html"><i>auto_stories</i><span>Cerita di balik layar</span></a>
+        </div>
+      </article>
+      </div>
+      <!-- bookbuilder:end books -->
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CTA -->
+  <section class="padding">
+    <h2>Punya ide kolaborasi?</h2>
+    <p>Mau ajak kolaborasi, nulis proyek bareng, atau sekadar ngobrol soal novel?</p>
+    <nav class="wrap">
+      <a class="button responsive fill" href="../index.html#kontak-dan-links-yoigapura">
+        <i>mail</i><span>Collab Yuk!</span>
+      </a>
+      <a class="button responsive border" href="../index.html">
+        <i>arrow_back</i><span>Kembali ke Beranda</span>
+      </a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="padding center-align">
+  <div class="row center-align">
+    <div class="shape flower tiny rotate tertiary"><i class="small">favorite</i></div>
+  </div>
+  <p>Copyright © 2026–Sekarang <strong>YogabyAllwaysever</strong><br>Dibuat dengan 💪 dan 💙</p>
+</footer>
+
+<!-- app.js — otomatis deteksi apa aja yang ada di DOM -->
+<script src="/assets/js/app.js" defer></script>
+
+</body>
+</html>
